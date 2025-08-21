@@ -1,0 +1,200 @@
+steps:
+  # Step 1: Setup and install dependencies
+  - id: "setup"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --upgrade pip poetry==1.5.1
+        poetry --version
+
+  # Step 2: Export requirements with hashes
+  - id: "export-requirements"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --upgrade pip poetry==1.5.1
+        poetry export --format requirements.txt --with-hashes --output requirements.txt
+        cat requirements.txt
+
+  # Step 3: Lint with pre-commit
+  - id: "lint"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install pre-commit poetry==1.5.1
+        poetry install --only=dev
+        poetry run ruff check src tests
+        poetry run black --check src tests
+        poetry run isort --check-only src tests
+
+  # Step 4: Type checking
+  - id: "type-check"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install poetry==1.5.1
+        poetry install
+        poetry run mypy src
+
+  # Step 5: Security scan
+  - id: "security-scan"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install poetry==1.5.1 bandit
+        poetry install --only=dev
+        poetry run bandit -r src
+
+  # Step 6: Unit tests
+  - id: "unit-tests"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install poetry==1.5.1
+        poetry install
+        poetry run pytest -v --cov=pdt_ingest --cov-report=term-missing
+
+  # Step 7: Build Python wheel
+  - id: "build-wheel"
+    name: "python:3.10-slim"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install build poetry==1.5.1
+        python -m build --wheel --sdist --outdir dist
+        ls -la dist/
+        sha256sum dist/*.whl dist/*.tar.gz > dist/sha256sums.txt
+
+  # Step 8: Upload wheel to GCS
+  - id: "upload-wheel-gcs"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:alpine"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        gsutil cp dist/*.whl gs://${_ARTIFACT_BUCKET}/python-wheels/${TAG_NAME:-${SHORT_SHA}}/
+        gsutil cp dist/*.tar.gz gs://${_ARTIFACT_BUCKET}/python-wheels/${TAG_NAME:-${SHORT_SHA}}/
+        gsutil cp dist/sha256sums.txt gs://${_ARTIFACT_BUCKET}/python-wheels/${TAG_NAME:-${SHORT_SHA}}/
+
+  # Step 9: Build Docker image
+  - id: "build-image"
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}"
+      - "-t"
+      - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${TAG_NAME:-latest}"
+      - "--build-arg"
+      - "VERSION=${TAG_NAME:-${SHORT_SHA}}"
+      - "."
+
+  # Step 10: Vulnerability scan with Trivy
+  - id: "vulnerability-scan"
+    name: "aquasec/trivy:latest"
+    args:
+      - "image"
+      - "--exit-code"
+      - "1"
+      - "--severity"
+      - "CRITICAL,HIGH"
+      - "--format"
+      - "json"
+      - "--output"
+      - "/workspace/trivy-report.json"
+      - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}"
+
+  # Step 11: Generate SBOM
+  - id: "generate-sbom"
+    name: "anchore/syft:latest"
+    args:
+      - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}"
+      - "-o"
+      - "spdx-json=/workspace/sbom.json"
+
+  # Step 12: Upload scan results and SBOM to GCS
+  - id: "upload-reports"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:alpine"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        gsutil cp trivy-report.json gs://${_ARTIFACT_BUCKET}/security-reports/${SHORT_SHA}/
+        gsutil cp sbom.json gs://${_ARTIFACT_BUCKET}/sbom/${SHORT_SHA}/
+
+  # Step 13: Push image to Artifact Registry
+  - id: "push-image"
+    name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "--all-tags"
+      - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest"
+
+  # Step 14: Generate artifact manifest
+  - id: "generate-manifest"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk:alpine"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        cat > artifact_manifest.json << EOF
+        {
+          "commit_hash": "${COMMIT_SHA}",
+          "short_sha": "${SHORT_SHA}",
+          "tag": "${TAG_NAME:-latest}",
+          "build_timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+          "builder_user": "cloudbuild",
+          "project_id": "${PROJECT_ID}",
+          "image_digest": "$(gcloud container images describe ${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA} --format='get(image_summary.digest)')",
+          "artifacts": {
+            "image": "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}",
+            "wheel_location": "gs://${_ARTIFACT_BUCKET}/python-wheels/${TAG_NAME:-${SHORT_SHA}}/",
+            "sbom_location": "gs://${_ARTIFACT_BUCKET}/sbom/${SHORT_SHA}/sbom.json",
+            "security_report": "gs://${_ARTIFACT_BUCKET}/security-reports/${SHORT_SHA}/trivy-report.json"
+          }
+        }
+        EOF
+        gsutil cp artifact_manifest.json gs://${_ARTIFACT_BUCKET}/manifests/${SHORT_SHA}/
+
+# Optional: Sign the image with cosign (requires setup)
+# - id: "sign-image"
+#   name: "gcr.io/projectsigstore/cosign:latest"
+#   entrypoint: "cosign"
+#   args:
+#     - "sign"
+#     - "--yes"
+#     - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}"
+
+# Publish built images
+images:
+  - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${SHORT_SHA}"
+  - "${_IMAGE_REGISTRY}/${PROJECT_ID}/${_REPOSITORY}/pdt-ingest:${TAG_NAME:-latest}"
+
+# Substitutions (can be overridden in trigger)
+substitutions:
+  _IMAGE_REGISTRY: "us-central1-docker.pkg.dev"
+  _REPOSITORY: "pdt-ingest"
+  _ARTIFACT_BUCKET: "pdt-artifacts-${PROJECT_ID}"
+
+# Options
+options:
+  machineType: "E2_HIGHCPU_8"
+  logging: CLOUD_LOGGING_ONLY
+  env:
+    - "CLOUDSDK_COMPUTE_REGION=us-central1"
+
+# Service account with necessary permissions
+serviceAccount: "projects/${PROJECT_ID}/serviceAccounts/cloudbuild-sa@${PROJECT_ID}.iam.gserviceaccount.com"

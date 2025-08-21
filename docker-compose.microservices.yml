@@ -1,0 +1,168 @@
+version: '3.8'
+
+services:
+  # Example Microservice
+  pdt-processing-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+    ports:
+      - "8000:8000"  # Service port
+      - "8001:8001"  # Metrics port
+    environment:
+      - SERVICE_NAME=pdt-processing-service
+      - SERVICE_VERSION=1.2.0
+      - JAEGER_ENDPOINT=jaeger:6832
+      - PROMETHEUS_ENDPOINT=prometheus:9090
+      - REGISTRY_URL=http://registry:8080
+    depends_on:
+      - jaeger
+      - prometheus
+      - registry
+    networks:
+      - microservices
+
+  # Service Registry
+  registry:
+    image: consul:1.15
+    ports:
+      - "8080:8500"
+    command: >
+      consul agent -server -bootstrap-expect=1 -ui -client=0.0.0.0
+      -bind=0.0.0.0 -datacenter=dc1
+    networks:
+      - microservices
+
+  # Jaeger for Distributed Tracing
+  jaeger:
+    image: jaegertracing/all-in-one:1.47
+    ports:
+      - "16686:16686"  # Jaeger UI
+      - "6831:6831/udp"
+      - "6832:6832/udp"
+      - "14268:14268"
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    networks:
+      - microservices
+
+  # Prometheus for Metrics
+  prometheus:
+    image: prom/prometheus:v2.45.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+      - '--web.enable-admin-api'
+    networks:
+      - microservices
+
+  # Grafana for Visualization
+  grafana:
+    image: grafana/grafana:10.0.0
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+    depends_on:
+      - prometheus
+    networks:
+      - microservices
+
+  # AlertManager for Alerting
+  alertmanager:
+    image: prom/alertmanager:v0.25.0
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    networks:
+      - microservices
+
+  # Redis for Service Discovery Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - microservices
+
+  # Ray Cluster Head Node
+  ray-head:
+    image: rayproject/ray:2.6.0-py39
+    ports:
+      - "8265:8265"  # Ray Dashboard
+      - "10001:10001"  # Ray Client
+    command: >
+      ray start --head --dashboard-host=0.0.0.0 --dashboard-port=8265
+      --port=6379 --object-manager-port=8076 --node-manager-port=8077
+      --block
+    environment:
+      - RAY_DISABLE_IMPORT_WARNING=1
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    networks:
+      - microservices
+
+  # Ray Worker Node
+  ray-worker:
+    image: rayproject/ray:2.6.0-py39
+    command: >
+      ray start --address=ray-head:6379 --block
+    environment:
+      - RAY_DISABLE_IMPORT_WARNING=1
+    depends_on:
+      - ray-head
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    scale: 2
+    networks:
+      - microservices
+
+  # OpenTelemetry Collector
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.81.0
+    command: ["--config=/etc/otel-collector-config.yml"]
+    volumes:
+      - ./monitoring/otel-collector-config.yml:/etc/otel-collector-config.yml
+    ports:
+      - "4317:4317"  # OTLP gRPC receiver
+      - "4318:4318"  # OTLP HTTP receiver
+      - "8889:8889"  # Prometheus metrics
+    depends_on:
+      - jaeger
+      - prometheus
+    networks:
+      - microservices
+
+  # Contract Registry Service
+  contract-registry:
+    build:
+      context: .
+      dockerfile: Dockerfile.registry
+    ports:
+      - "8002:8000"
+    environment:
+      - SERVICE_NAME=contract-registry
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge

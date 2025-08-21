@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="18c76a50-9a16-4ea1-a448-cf06b0edcbb7" name="GCP_VM">
+        <fileTransfer rootFolder="//home/clasesuniversidadandina_gmail_co/PythonProject" accessType="SFTP" host="34.67.109.243" port="22" sshConfigId="c857a913-c635-4205-b4b4-f838aabc0161" sshConfig="recovered@34.67.109.243:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" isUseRsync="true" isUseSudo="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

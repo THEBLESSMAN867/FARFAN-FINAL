@@ -1,0 +1,194 @@
+# Documentation Audit Report
+
+Total documents scanned: 79
+Exact duplicate groups: 13
+Near-duplicate groups: 13
+
+Proposed deletions: 24
+Recommended keeps: 55
+
+## Exact Duplicates
+- Group:
+  - TONKOTSU.md (refs=5)
+  - farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md (refs=5)
+  - nlp_engine/nlp_engine_deployment/TONKOTSU.md (refs=5)
+- Group:
+  - integration_report.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/integration_report.md (refs=2)
+- Group:
+  - README_CONSOLIDATION.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md (refs=2)
+- Group:
+  - terraform/README.md (refs=37)
+  - farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md (refs=37)
+  - nlp_engine/nlp_engine_deployment/terraform/README.md (refs=37)
+- Group:
+  - docs/troubleshooting-guide.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md (refs=2)
+- Group:
+  - docs/technical-architecture-guide.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md (refs=2)
+- Group:
+  - docs/user-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/user-manual.md (refs=2)
+- Group:
+  - docs/deployment-configuration-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md (refs=2)
+- Group:
+  - docs/analyst-user-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md (refs=2)
+- Group:
+  - docs/technical-architecture.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/technical-architecture.md (refs=2)
+- Group:
+  - farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt (refs=53)
+  - nlp_engine/nlp_engine_deployment/requirements.txt (refs=53)
+- Group:
+  - farfan/core/nlp_engine/nlp_engine_deployment/README.md (refs=37)
+  - nlp_engine/nlp_engine_deployment/README.md (refs=37)
+- Group:
+  - farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt (refs=7)
+  - nlp_engine/nlp_engine_deployment/requirements-dev.txt (refs=7)
+
+## Near Duplicates (Similarity >= 90%)
+- Group:
+  - TONKOTSU.md (refs=5)
+  - farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md (refs=5)
+  - nlp_engine/nlp_engine_deployment/TONKOTSU.md (refs=5)
+- Group:
+  - temp_requirements.txt (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt (refs=53)
+  - nlp_engine/nlp_engine_deployment/requirements.txt (refs=53)
+- Group:
+  - integration_report.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/integration_report.md (refs=2)
+- Group:
+  - README_CONSOLIDATION.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md (refs=2)
+- Group:
+  - terraform/README.md (refs=37)
+  - farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md (refs=37)
+  - nlp_engine/nlp_engine_deployment/terraform/README.md (refs=37)
+- Group:
+  - docs/troubleshooting-guide.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md (refs=2)
+- Group:
+  - docs/technical-architecture-guide.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md (refs=2)
+- Group:
+  - docs/user-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/user-manual.md (refs=2)
+- Group:
+  - docs/deployment-configuration-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md (refs=2)
+- Group:
+  - docs/analyst-user-manual.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md (refs=2)
+- Group:
+  - docs/technical-architecture.md (refs=2)
+  - farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md (refs=2)
+  - nlp_engine/nlp_engine_deployment/docs/technical-architecture.md (refs=2)
+- Group:
+  - farfan/core/nlp_engine/nlp_engine_deployment/README.md (refs=37)
+  - nlp_engine/nlp_engine_deployment/README.md (refs=37)
+- Group:
+  - farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt (refs=7)
+  - nlp_engine/nlp_engine_deployment/requirements-dev.txt (refs=7)
+
+## Proposed Deletions
+- TONKOTSU.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md
+- nlp_engine/nlp_engine_deployment/TONKOTSU.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md
+- integration_report.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md
+- nlp_engine/nlp_engine_deployment/integration_report.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md
+- README_CONSOLIDATION.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md
+- nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md
+- terraform/README.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md
+- nlp_engine/nlp_engine_deployment/terraform/README.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md
+- docs/troubleshooting-guide.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md
+- nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md
+- docs/technical-architecture-guide.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md
+- nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md
+- docs/user-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md
+- nlp_engine/nlp_engine_deployment/docs/user-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md
+- docs/deployment-configuration-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md
+- nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md
+- docs/analyst-user-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md
+- nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md
+- docs/technical-architecture.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md
+- nlp_engine/nlp_engine_deployment/docs/technical-architecture.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md
+- nlp_engine/nlp_engine_deployment/requirements.txt: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt
+- nlp_engine/nlp_engine_deployment/README.md: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README.md
+- nlp_engine/nlp_engine_deployment/requirements-dev.txt: exact_duplicate, duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt
+- temp_requirements.txt: near_duplicate, similar_to:farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt
+
+## Recommended Keeps (for clarity)
+- farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/README.md: exact_group_keep, highest_reference_or_latest
+- farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt: exact_group_keep, highest_reference_or_latest
+- README_ADAPTIVE_FEEDBACK.md: no_issues_detected
+- README-ARCHITECTURE.md: deprecated_content
+- circular_imports.txt: too_short
+- reorganization_plan.md: no_issues_detected
+- README_ORCHESTRATION.md: no_issues_detected
+- requirements.txt: no_issues_detected
+- circular_imports_analysis.txt: no_issues_detected
+- README-OPERATIONS.md: deprecated_content
+- REORGANIZATION_SUMMARY.md: no_issues_detected
+- dependency_deployment_guide.md: deprecated_content
+- README_RECOVERY_SYSTEM.md: deprecated_content
+- docs_audit_report.md: deprecated_content
+- README.md: no_issues_detected
+- README-TROUBLESHOOTING.md: no_issues_detected
+- README_CHOREOGRAPHY.md: no_issues_detected
+- README_MICROSERVICES_FRAMEWORK.md: no_issues_detected
+- troubleshooting_guide.md: deprecated_content
+- requirements-dev.txt: no_issues_detected
+- file_hashes.txt: no_issues_detected
+- README-API.md: no_issues_detected
+- README_COMPREHENSIVE_ORCHESTRATOR.md: no_issues_detected
+- git_conflicts.txt: too_short
+- README-DEPLOYMENT.md: deprecated_content
+- requirements_frozen.txt: too_short
+- README-INSTALLATION.md: deprecated_content
+- syntax_errors_count.txt: too_short
+- GEOMETRIC_ANALYSIS_IMPLEMENTATION.md: no_issues_detected
+- dependency_tree.txt: too_short
+- README-MAINTENANCE.md: deprecated_content
+- docs/pydantic_models_documentation.md: no_issues_detected
+- docs/architecture_documentation.md: no_issues_detected
+- docs/client_library_guide.md: no_issues_detected
+- docs/INTEGRATION_ARCHITECTURE.md: no_issues_detected
+- docs/INTELLIGENT_OCR_IMPLEMENTATION.md: no_issues_detected
+- docs/pdt-scoring-integration-guide.md: no_issues_detected
+- docs/installation_guide.md: deprecated_content
+- orchestration/INTEGRATION_STRATEGY.md: no_issues_detected
+- build/static/js/main.e018f2f7.js.LICENSE.txt: no_issues_detected
+- docs/performance/README.md: no_issues_detected
+- docs/performance/slo-definitions.md: no_issues_detected
+- docs/performance/tuning-recommendations.md: no_issues_detected
+- docs/performance/testing-guide.md: deprecated_content

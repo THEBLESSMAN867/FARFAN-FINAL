@@ -1,0 +1,1937 @@
+{
+  "summary": {
+    "total_docs": 79,
+    "exact_duplicate_groups": 13,
+    "near_duplicate_groups": 13
+  },
+  "recommendations": [
+    {
+      "path": "TONKOTSU.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/TONKOTSU.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md"
+      ]
+    },
+    {
+      "path": "integration_report.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/integration_report.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md"
+      ]
+    },
+    {
+      "path": "README_CONSOLIDATION.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md"
+      ]
+    },
+    {
+      "path": "terraform/README.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/terraform/README.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md"
+      ]
+    },
+    {
+      "path": "docs/troubleshooting-guide.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md"
+      ]
+    },
+    {
+      "path": "docs/technical-architecture-guide.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md"
+      ]
+    },
+    {
+      "path": "docs/user-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/user-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md"
+      ]
+    },
+    {
+      "path": "docs/deployment-configuration-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md"
+      ]
+    },
+    {
+      "path": "docs/analyst-user-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md"
+      ]
+    },
+    {
+      "path": "docs/technical-architecture.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/technical-architecture.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/requirements.txt",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/README.md",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/README.md",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/README.md"
+      ]
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt",
+      "action": "keep",
+      "reasons": [
+        "exact_group_keep",
+        "highest_reference_or_latest"
+      ]
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/requirements-dev.txt",
+      "action": "delete",
+      "reasons": [
+        "exact_duplicate",
+        "duplicate_of:farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt"
+      ]
+    },
+    {
+      "path": "temp_requirements.txt",
+      "action": "delete",
+      "reasons": [
+        "near_duplicate",
+        "similar_to:farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt"
+      ]
+    },
+    {
+      "path": "README_ADAPTIVE_FEEDBACK.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README-ARCHITECTURE.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "circular_imports.txt",
+      "action": "keep",
+      "reasons": [
+        "too_short"
+      ]
+    },
+    {
+      "path": "reorganization_plan.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README_ORCHESTRATION.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "circular_imports_analysis.txt",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README-OPERATIONS.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "REORGANIZATION_SUMMARY.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "dependency_deployment_guide.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "README_RECOVERY_SYSTEM.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "docs_audit_report.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "README.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README-TROUBLESHOOTING.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README_CHOREOGRAPHY.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README_MICROSERVICES_FRAMEWORK.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "troubleshooting_guide.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "requirements-dev.txt",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "file_hashes.txt",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README-API.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "README_COMPREHENSIVE_ORCHESTRATOR.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "git_conflicts.txt",
+      "action": "keep",
+      "reasons": [
+        "too_short"
+      ]
+    },
+    {
+      "path": "README-DEPLOYMENT.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "requirements_frozen.txt",
+      "action": "keep",
+      "reasons": [
+        "too_short"
+      ]
+    },
+    {
+      "path": "README-INSTALLATION.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "syntax_errors_count.txt",
+      "action": "keep",
+      "reasons": [
+        "too_short"
+      ]
+    },
+    {
+      "path": "GEOMETRIC_ANALYSIS_IMPLEMENTATION.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "dependency_tree.txt",
+      "action": "keep",
+      "reasons": [
+        "too_short"
+      ]
+    },
+    {
+      "path": "README-MAINTENANCE.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "docs/pydantic_models_documentation.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/architecture_documentation.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/client_library_guide.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/INTEGRATION_ARCHITECTURE.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/INTELLIGENT_OCR_IMPLEMENTATION.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/pdt-scoring-integration-guide.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/installation_guide.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    },
+    {
+      "path": "orchestration/INTEGRATION_STRATEGY.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "build/static/js/main.e018f2f7.js.LICENSE.txt",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/performance/README.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/performance/slo-definitions.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/performance/tuning-recommendations.md",
+      "action": "keep",
+      "reasons": [
+        "no_issues_detected"
+      ]
+    },
+    {
+      "path": "docs/performance/testing-guide.md",
+      "action": "keep",
+      "reasons": [
+        "deprecated_content"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "path": "TONKOTSU.md",
+      "name": "TONKOTSU.md",
+      "size": 1011,
+      "mtime": 1755184495.3298616,
+      "hash": "eca969512bed889d5d163040df7575cec6908f1b7a323b98cf1e78f59ea62524",
+      "title": "REPO CONTEXT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 5
+    },
+    {
+      "path": "README_ADAPTIVE_FEEDBACK.md",
+      "name": "README_ADAPTIVE_FEEDBACK.md",
+      "size": 11426,
+      "mtime": 1755421519.4800863,
+      "hash": "404202eb76203af684acbad7ea0afdd0bd5c86a7c7d1559b8cb3e29aae299134",
+      "title": "Adaptive Feedback Control System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "README-ARCHITECTURE.md",
+      "name": "README-ARCHITECTURE.md",
+      "size": 23036,
+      "mtime": 1755582917.0635202,
+      "hash": "4f8a81d40c2c5afaa8bf4b0ae9f85f40c92b4152335f0dc1140ddc266bfc764e",
+      "title": "Architecture Documentation - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 6
+    },
+    {
+      "path": "circular_imports.txt",
+      "name": "circular_imports.txt",
+      "size": 70,
+      "mtime": 1755563359.9513495,
+      "hash": "907fab88162364af3e3bb6c8ff156eb824f92ec74fe7e1f55bf161b9e2965750",
+      "title": "No circular import analysis tool available - manual inspection needed",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "reorganization_plan.md",
+      "name": "reorganization_plan.md",
+      "size": 3933,
+      "mtime": 1755493572.1426563,
+      "hash": "15b168f0f38336b5e0bbf77ca78fd704949b3cc532320088cf488f967f9dbbf7",
+      "title": "F.A.R.F.A.N Project Reorganization Plan",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "README_ORCHESTRATION.md",
+      "name": "README_ORCHESTRATION.md",
+      "size": 12788,
+      "mtime": 1755420736.2137425,
+      "hash": "ba79edd7cd881bd6424580ddb0802f0020ed3d9487658a7ed96e4ed001460d3a",
+      "title": "Event-Driven Orchestration Engine for PDT Analysis System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "requirements.txt",
+      "name": "requirements.txt",
+      "size": 3639,
+      "mtime": 1755582035.6073499,
+      "hash": "df61fe6073151c8160605f7bec6a45c454f5aba8460f742deaa1e7ad548e7efd",
+      "title": "Core runtime dependencies - FARFAN PDT Ingestion System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 53
+    },
+    {
+      "path": "temp_requirements.txt",
+      "name": "temp_requirements.txt",
+      "size": 583,
+      "mtime": 1755223318.5279562,
+      "hash": "1a8f02b2353c89f4a9ed764dd04aea3904a70142a0fdad956bbd0ee9d90a3c35",
+      "title": "PDF processing",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "circular_imports_analysis.txt",
+      "name": "circular_imports_analysis.txt",
+      "size": 58884,
+      "mtime": 1755551749.892221,
+      "hash": "0e3762d116d3ac1cb8c468cd327dee4054872b5f2403401c796041b4021a57ba",
+      "title": "CIRCULAR IMPORT ANALYSIS REPORT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "integration_report.md",
+      "name": "integration_report.md",
+      "size": 6027,
+      "mtime": 1755185903.2496212,
+      "hash": "28f5ca147f897ef2aeada4350ac71765810e9b9a567f948ef60d4b25438bf8ea",
+      "title": "PDT Evaluation System - Integration Report",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "README-OPERATIONS.md",
+      "name": "README-OPERATIONS.md",
+      "size": 21962,
+      "mtime": 1755582917.064622,
+      "hash": "b018409f366deaa77bb9c476ee7aca07b365bf017b2fe67d9011b3e5c6a24abf",
+      "title": "Operations Manual - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 6
+    },
+    {
+      "path": "REORGANIZATION_SUMMARY.md",
+      "name": "REORGANIZATION_SUMMARY.md",
+      "size": 7757,
+      "mtime": 1755493572.0687642,
+      "hash": "b4631564b7617cdba5b67244e39be904f29e6659a766aa0ba2097d4ebef63b1a",
+      "title": "F.A.R.F.A.N Project Reorganization Summary",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "dependency_deployment_guide.md",
+      "name": "dependency_deployment_guide.md",
+      "size": 6528,
+      "mtime": 1755567724.247934,
+      "hash": "99308b09f08a2058c70edfad3366c91206b287593d352ff5fbda919889203f0d",
+      "title": "🚀 Dependency Deployment Guide",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bdeprecated\\b"
+        ]
+      },
+      "references": 3
+    },
+    {
+      "path": "README_RECOVERY_SYSTEM.md",
+      "name": "README_RECOVERY_SYSTEM.md",
+      "size": 7253,
+      "mtime": 1755553157.4328961,
+      "hash": "0f14ecfeb8b2f07894c6649c57d804791bbc0848bd8c64489a8ffc4e274e6799",
+      "title": "F.A.R.F.A.N Recovery and Rollback System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs_audit_report.md",
+      "name": "docs_audit_report.md",
+      "size": 12526,
+      "mtime": 1755623973.5184917,
+      "hash": "2aa90f0ea35d9f4083fc1694d01f00aaab8e708610160f056d9528f2a3d36ce4",
+      "title": "Documentation Audit Report",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bdeprecate\\w*\\b"
+        ]
+      },
+      "references": 1
+    },
+    {
+      "path": "README.md",
+      "name": "README.md",
+      "size": 10833,
+      "mtime": 1755582917.0652392,
+      "hash": "b6326f4a51df348918f0bd2ceb3f6c2a3c8e4a6ca8160e28817a313c5534eb95",
+      "title": "F.A.R.F.A.N 1.0 - Documentation Hub",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 37
+    },
+    {
+      "path": "README-TROUBLESHOOTING.md",
+      "name": "README-TROUBLESHOOTING.md",
+      "size": 22267,
+      "mtime": 1755582917.064753,
+      "hash": "b303fdc2858804c104df5093289863176d8442455adc6374164c3ebe4cc86f35",
+      "title": "Troubleshooting Guide - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 6
+    },
+    {
+      "path": "README_CHOREOGRAPHY.md",
+      "name": "README_CHOREOGRAPHY.md",
+      "size": 9560,
+      "mtime": 1755420660.575968,
+      "hash": "8f6419c3173e146fcc86f2c7b6cdebc14adeddb8ac1046bb6c91d9a0b9833247",
+      "title": "Event-Driven Choreography System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "README_MICROSERVICES_FRAMEWORK.md",
+      "name": "README_MICROSERVICES_FRAMEWORK.md",
+      "size": 13618,
+      "mtime": 1755420789.9376853,
+      "hash": "ed448ce64fb67f22a41a7b2a907afac42b954d51f69e5b7506381ea26542b65f",
+      "title": "Comprehensive Microservices Contract Framework",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "troubleshooting_guide.md",
+      "name": "troubleshooting_guide.md",
+      "size": 7314,
+      "mtime": 1755553045.7127285,
+      "hash": "710b56609230d3a508ccf962683c316cc672178b261e3d9de932e94b94a2334a",
+      "title": "FARFAN Project Troubleshooting Guide",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "requirements-dev.txt",
+      "name": "requirements-dev.txt",
+      "size": 1321,
+      "mtime": 1755551406.611638,
+      "hash": "66201efb82090b0b697c47781f2dc5500a76b8ca718be0f842d2aeaa59c827c6",
+      "title": "Development dependencies for FARFAN PDT Ingestion System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 7
+    },
+    {
+      "path": "file_hashes.txt",
+      "name": "file_hashes.txt",
+      "size": 1722,
+      "mtime": 1755563359.952409,
+      "hash": "1cb2dc38f814038bd9f1281e0012ad93c583d722e11926ac6f8e18dd2fcfc7bb",
+      "title": "21253a630ebeac76dc12f81481a7f457  ingestion_engine/__init__.py",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "README-API.md",
+      "name": "README-API.md",
+      "size": 20285,
+      "mtime": 1755582917.063148,
+      "hash": "809cd6bb0a104573532201cfd627025eb25552775c85880cb5a16b224e3a21a6",
+      "title": "API Reference - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "README_COMPREHENSIVE_ORCHESTRATOR.md",
+      "name": "README_COMPREHENSIVE_ORCHESTRATOR.md",
+      "size": 8576,
+      "mtime": 1755567897.71382,
+      "hash": "396031be7d1b65951d2263a611cebec02a442bb9c1db83fe5b5e81ad4127ef3b",
+      "title": "Comprehensive Orchestrator-Choreographer System",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "git_conflicts.txt",
+      "name": "git_conflicts.txt",
+      "size": 251,
+      "mtime": 1755563359.9525094,
+      "hash": "cd41543dc5c4ea0aef280ff8b7cbfc995e9723b2ad4f70d7c685926d0ee85745",
+      "title": "tests_consolidated/test_end_to_end_pipeline.py:1: <<<<<<< HEAD",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "README-DEPLOYMENT.md",
+      "name": "README-DEPLOYMENT.md",
+      "size": 24368,
+      "mtime": 1755582917.0636988,
+      "hash": "d95619da0d52b8efc611fbe30fc362af92086f7388cb50ac0a4641e474e1cf94",
+      "title": "Deployment Guide - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 5
+    },
+    {
+      "path": "requirements_frozen.txt",
+      "name": "requirements_frozen.txt",
+      "size": 14,
+      "mtime": 1755552335.717076,
+      "hash": "969d8219a5fc5eb22520e980ef773faca0ae527723460dc2a496ec3df8e00a06",
+      "title": "wheel==0.45.1",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 4
+    },
+    {
+      "path": "README-INSTALLATION.md",
+      "name": "README-INSTALLATION.md",
+      "size": 19136,
+      "mtime": 1755582917.063936,
+      "hash": "2892a99dc4e7403426cb150d62d02cd56dc5bd5214a5cec4600c007b38f1b85d",
+      "title": "Installation Guide - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 5
+    },
+    {
+      "path": "syntax_errors_count.txt",
+      "name": "syntax_errors_count.txt",
+      "size": 2,
+      "mtime": 1755613408.3979108,
+      "hash": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "title": "6",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 3
+    },
+    {
+      "path": "GEOMETRIC_ANALYSIS_IMPLEMENTATION.md",
+      "name": "GEOMETRIC_ANALYSIS_IMPLEMENTATION.md",
+      "size": 8140,
+      "mtime": 1755565076.964497,
+      "hash": "98c97657db494d492f9f8048a0f16d3fa2b511c635bac63a8fa7d29f1b55a572",
+      "title": "Geometric Analysis Implementation in EmbeddingGenerator",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "dependency_tree.txt",
+      "name": "dependency_tree.txt",
+      "size": 26,
+      "mtime": 1755563359.9517725,
+      "hash": "15c4e081f3807f5c915d56d27570545ddef12bd0c6a126f19eaafc2a84c55e00",
+      "title": "pip==25.1.1",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "README-MAINTENANCE.md",
+      "name": "README-MAINTENANCE.md",
+      "size": 24253,
+      "mtime": 1755582917.06444,
+      "hash": "7eb3709495d99ab0837e91d4942965e445084eaaf2e1f7059ace4d2b6a154448",
+      "title": "Maintenance Manual - F.A.R.F.A.N 1.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 4
+    },
+    {
+      "path": "README_CONSOLIDATION.md",
+      "name": "README_CONSOLIDATION.md",
+      "size": 9089,
+      "mtime": 1755185740.4120178,
+      "hash": "9556c368f224454c70d29ac319a569b16a5140e28241b36c1be149013b3a6363",
+      "title": "Repository Consolidation Script - Final-Completed Migration FARFAN",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "terraform/README.md",
+      "name": "README.md",
+      "size": 8629,
+      "mtime": 1755182809.5117338,
+      "hash": "c87fa1c7b9a3a49df59f3a899256ad4022d438ff2e0ee7799d80373c77f2dd1b",
+      "title": "Google Cloud NLP Policy Analysis Infrastructure",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 37
+    },
+    {
+      "path": "docs/troubleshooting-guide.md",
+      "name": "troubleshooting-guide.md",
+      "size": 25472,
+      "mtime": 1755184495.3479667,
+      "hash": "d9e59e8a38bfb2023a5ccbf84ac2a693b71f124076abab3d5fcdd9b18f95756e",
+      "title": "Troubleshooting Guide - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/pydantic_models_documentation.md",
+      "name": "pydantic_models_documentation.md",
+      "size": 13812,
+      "mtime": 1755270183.5267973,
+      "hash": "b10991f32864dbe1f456d1561f883515b1dafeda09299ac583aed2c544687174",
+      "title": "Pydantic Models Documentation",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/architecture_documentation.md",
+      "name": "architecture_documentation.md",
+      "size": 15212,
+      "mtime": 1755475747.3714983,
+      "hash": "03e408d9e6a8c38f4987488607da6e3ffeef4489b02256a3fa596098353bb0b4",
+      "title": "Technical Architecture Documentation - PDT Ingestion Engine",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/technical-architecture-guide.md",
+      "name": "technical-architecture-guide.md",
+      "size": 12358,
+      "mtime": 1755180730.0150874,
+      "hash": "fa82c40680c1ce1f8d9965894d0052d239d9cfb6566135306fb21a723e49da44",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/user-manual.md",
+      "name": "user-manual.md",
+      "size": 21068,
+      "mtime": 1755184495.3482196,
+      "hash": "c72ef267440f9ba46feb961690a262e2e1ba200fd1eca5ee82ab04c3eb2fb9a3",
+      "title": "User Manual for Analysts - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/deployment-configuration-manual.md",
+      "name": "deployment-configuration-manual.md",
+      "size": 16848,
+      "mtime": 1755180730.0145764,
+      "hash": "57c5e0e66463d376cba439e5d4538685254e654fffdb5d3d265d509d543fb440",
+      "title": "Deployment and Configuration Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/client_library_guide.md",
+      "name": "client_library_guide.md",
+      "size": 16212,
+      "mtime": 1755389923.1970775,
+      "hash": "477d28715e9f09f67ad27257c76d6eb23bf09bb3ac6e3910d698db8916e6bbdc",
+      "title": "PDT Client Library Guide",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "docs/INTEGRATION_ARCHITECTURE.md",
+      "name": "INTEGRATION_ARCHITECTURE.md",
+      "size": 9024,
+      "mtime": 1755231753.697849,
+      "hash": "f9ece39a416822b9be696fc88810a720ac060a04ff37f2604388d605b13a3910",
+      "title": "Arquitectura de Integración de Validadores Normativos Avanzados",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/INTELLIGENT_OCR_IMPLEMENTATION.md",
+      "name": "INTELLIGENT_OCR_IMPLEMENTATION.md",
+      "size": 7574,
+      "mtime": 1755390011.3009555,
+      "hash": "ab0391f8d562b409bf9bc9e68d93def187b1ba32e9e726fc914d20a80c226715",
+      "title": "Intelligent OCR Decision System Implementation",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/pdt-scoring-integration-guide.md",
+      "name": "pdt-scoring-integration-guide.md",
+      "size": 7191,
+      "mtime": 1755244304.361733,
+      "hash": "7d3190dc1f61145e906ac8d0727ce907a1fc93c3e20c00f3177b645a1ef45129",
+      "title": "Guía de Integración del Sistema de Puntuación PDT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/installation_guide.md",
+      "name": "installation_guide.md",
+      "size": 10428,
+      "mtime": 1755389923.197221,
+      "hash": "aa764996f149fe2a2948f9bd3941502345c1d94ff6029ab4ad0256f7dcf70359",
+      "title": "PDT Client Library - Installation Guide",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/analyst-user-manual.md",
+      "name": "analyst-user-manual.md",
+      "size": 27852,
+      "mtime": 1755180730.0141227,
+      "hash": "9d4974b18e9eccb5c7cec1a3349167b839a5bb1fa3bd09c933240df52fc27e58",
+      "title": "Analyst User Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/technical-architecture.md",
+      "name": "technical-architecture.md",
+      "size": 10615,
+      "mtime": 1755184495.3477259,
+      "hash": "f02198229a221b91168b8cdcafe31b8bb3cd11081fd30192f89528a7daeb12cb",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "orchestration/INTEGRATION_STRATEGY.md",
+      "name": "INTEGRATION_STRATEGY.md",
+      "size": 3266,
+      "mtime": 1755620052.3995273,
+      "hash": "f45964f1bb1307b67deaef3817db6ff97773574acf8e46801858956c3ba58d7e",
+      "title": "Title: Advanced Orchestrator Integration Strategy",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "build/static/js/main.e018f2f7.js.LICENSE.txt",
+      "name": "main.e018f2f7.js.LICENSE.txt",
+      "size": 971,
+      "mtime": 1755180056.6710086,
+      "hash": "bc83aaff43d3ef9301331bbfeaacc4d2d8549dfc9029f786bd6abdd32363b020",
+      "title": "/**",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/TONKOTSU.md",
+      "name": "TONKOTSU.md",
+      "size": 1011,
+      "mtime": 1755493572.0946841,
+      "hash": "eca969512bed889d5d163040df7575cec6908f1b7a323b98cf1e78f59ea62524",
+      "title": "REPO CONTEXT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 5
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/requirements.txt",
+      "name": "requirements.txt",
+      "size": 600,
+      "mtime": 1755493572.107261,
+      "hash": "d8de2580a95ce1933976301f1688e9c8dd45ef9fe87c536a4e3557be40e25f03",
+      "title": "PDF processing",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 53
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/integration_report.md",
+      "name": "integration_report.md",
+      "size": 6027,
+      "mtime": 1755493572.10144,
+      "hash": "28f5ca147f897ef2aeada4350ac71765810e9b9a567f948ef60d4b25438bf8ea",
+      "title": "PDT Evaluation System - Integration Report",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/README.md",
+      "name": "README.md",
+      "size": 14558,
+      "mtime": 1755493572.0945442,
+      "hash": "358036dc7a0e099b731e203dbad7a1f342d7ef511180fa7e406d49d678676b57",
+      "title": "Motor de Ingesta PDT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 37
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/requirements-dev.txt",
+      "name": "requirements-dev.txt",
+      "size": 150,
+      "mtime": 1755493572.1071968,
+      "hash": "c370c0f2103c59fb8e7b0795706e8f000c43104204ce7303bd9a41e06dd81aee",
+      "title": "black==23.3.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 7
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md",
+      "name": "README_CONSOLIDATION.md",
+      "size": 9089,
+      "mtime": 1755493572.0946264,
+      "hash": "9556c368f224454c70d29ac319a569b16a5140e28241b36c1be149013b3a6363",
+      "title": "Repository Consolidation Script - Final-Completed Migration FARFAN",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/terraform/README.md",
+      "name": "README.md",
+      "size": 8629,
+      "mtime": 1755493572.1116064,
+      "hash": "c87fa1c7b9a3a49df59f3a899256ad4022d438ff2e0ee7799d80373c77f2dd1b",
+      "title": "Google Cloud NLP Policy Analysis Infrastructure",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 37
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md",
+      "name": "troubleshooting-guide.md",
+      "size": 25472,
+      "mtime": 1755493572.099327,
+      "hash": "d9e59e8a38bfb2023a5ccbf84ac2a693b71f124076abab3d5fcdd9b18f95756e",
+      "title": "Troubleshooting Guide - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md",
+      "name": "technical-architecture-guide.md",
+      "size": 12358,
+      "mtime": 1755493572.0991576,
+      "hash": "fa82c40680c1ce1f8d9965894d0052d239d9cfb6566135306fb21a723e49da44",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/user-manual.md",
+      "name": "user-manual.md",
+      "size": 21068,
+      "mtime": 1755493572.0994217,
+      "hash": "c72ef267440f9ba46feb961690a262e2e1ba200fd1eca5ee82ab04c3eb2fb9a3",
+      "title": "User Manual for Analysts - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md",
+      "name": "deployment-configuration-manual.md",
+      "size": 16848,
+      "mtime": 1755493572.099082,
+      "hash": "57c5e0e66463d376cba439e5d4538685254e654fffdb5d3d265d509d543fb440",
+      "title": "Deployment and Configuration Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md",
+      "name": "analyst-user-manual.md",
+      "size": 27852,
+      "mtime": 1755493572.0989807,
+      "hash": "9d4974b18e9eccb5c7cec1a3349167b839a5bb1fa3bd09c933240df52fc27e58",
+      "title": "Analyst User Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "farfan/core/nlp_engine/nlp_engine_deployment/docs/technical-architecture.md",
+      "name": "technical-architecture.md",
+      "size": 10615,
+      "mtime": 1755493572.0992374,
+      "hash": "f02198229a221b91168b8cdcafe31b8bb3cd11081fd30192f89528a7daeb12cb",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "docs/performance/README.md",
+      "name": "README.md",
+      "size": 7963,
+      "mtime": 1755389867.0718164,
+      "hash": "8a91c8a341a5dc12a6c0a164f8227971d5b5a6dfeaaa1c78d5646d0e0ff6bdc4",
+      "title": "Performance Documentation",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 37
+    },
+    {
+      "path": "docs/performance/slo-definitions.md",
+      "name": "slo-definitions.md",
+      "size": 11084,
+      "mtime": 1755389867.0719826,
+      "hash": "3eea98caa9d5249162c876ccd6c8501f8a78e4811c0aeb8b973e320037bc3a68",
+      "title": "Service Level Objectives (SLOs) Definitions",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "docs/performance/tuning-recommendations.md",
+      "name": "tuning-recommendations.md",
+      "size": 17531,
+      "mtime": 1755389867.0722284,
+      "hash": "0e746c4815097a55ceb1eb0cac4013a4ba971a3c4c083d43364387b894719da1",
+      "title": "Performance Tuning Recommendations",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 3
+    },
+    {
+      "path": "docs/performance/testing-guide.md",
+      "name": "testing-guide.md",
+      "size": 10367,
+      "mtime": 1755389867.0721035,
+      "hash": "638d9df3b4ff5f6adb5f9bda22c41d4c5cc1cd51e389532a3ff7870b9a058d5e",
+      "title": "Performance Testing Guide",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 3
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/TONKOTSU.md",
+      "name": "TONKOTSU.md",
+      "size": 1011,
+      "mtime": 1755195510.0,
+      "hash": "eca969512bed889d5d163040df7575cec6908f1b7a323b98cf1e78f59ea62524",
+      "title": "REPO CONTEXT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 5
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/requirements.txt",
+      "name": "requirements.txt",
+      "size": 600,
+      "mtime": 1755195510.0,
+      "hash": "d8de2580a95ce1933976301f1688e9c8dd45ef9fe87c536a4e3557be40e25f03",
+      "title": "PDF processing",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 53
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/integration_report.md",
+      "name": "integration_report.md",
+      "size": 6027,
+      "mtime": 1755195510.0,
+      "hash": "28f5ca147f897ef2aeada4350ac71765810e9b9a567f948ef60d4b25438bf8ea",
+      "title": "PDT Evaluation System - Integration Report",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/README.md",
+      "name": "README.md",
+      "size": 14558,
+      "mtime": 1755195523.0,
+      "hash": "358036dc7a0e099b731e203dbad7a1f342d7ef511180fa7e406d49d678676b57",
+      "title": "Motor de Ingesta PDT",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 37
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/requirements-dev.txt",
+      "name": "requirements-dev.txt",
+      "size": 150,
+      "mtime": 1755195523.0,
+      "hash": "c370c0f2103c59fb8e7b0795706e8f000c43104204ce7303bd9a41e06dd81aee",
+      "title": "black==23.3.0",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": true,
+        "version_hint": null,
+        "reasons": [
+          "too_short"
+        ]
+      },
+      "references": 7
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/README_CONSOLIDATION.md",
+      "name": "README_CONSOLIDATION.md",
+      "size": 9089,
+      "mtime": 1755195524.0,
+      "hash": "9556c368f224454c70d29ac319a569b16a5140e28241b36c1be149013b3a6363",
+      "title": "Repository Consolidation Script - Final-Completed Migration FARFAN",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/terraform/README.md",
+      "name": "README.md",
+      "size": 8629,
+      "mtime": 1755195510.0,
+      "hash": "c87fa1c7b9a3a49df59f3a899256ad4022d438ff2e0ee7799d80373c77f2dd1b",
+      "title": "Google Cloud NLP Policy Analysis Infrastructure",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 37
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/troubleshooting-guide.md",
+      "name": "troubleshooting-guide.md",
+      "size": 25472,
+      "mtime": 1755195523.0,
+      "hash": "d9e59e8a38bfb2023a5ccbf84ac2a693b71f124076abab3d5fcdd9b18f95756e",
+      "title": "Troubleshooting Guide - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bold\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/technical-architecture-guide.md",
+      "name": "technical-architecture-guide.md",
+      "size": 12358,
+      "mtime": 1755195523.0,
+      "hash": "fa82c40680c1ce1f8d9965894d0052d239d9cfb6566135306fb21a723e49da44",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/user-manual.md",
+      "name": "user-manual.md",
+      "size": 21068,
+      "mtime": 1755195523.0,
+      "hash": "c72ef267440f9ba46feb961690a262e2e1ba200fd1eca5ee82ab04c3eb2fb9a3",
+      "title": "User Manual for Analysts - NLP Document Analysis Platform",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/deployment-configuration-manual.md",
+      "name": "deployment-configuration-manual.md",
+      "size": 16848,
+      "mtime": 1755195523.0,
+      "hash": "57c5e0e66463d376cba439e5d4538685254e654fffdb5d3d265d509d543fb440",
+      "title": "Deployment and Configuration Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\bbackup\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/analyst-user-manual.md",
+      "name": "analyst-user-manual.md",
+      "size": 27852,
+      "mtime": 1755195523.0,
+      "hash": "9d4974b18e9eccb5c7cec1a3349167b839a5bb1fa3bd09c933240df52fc27e58",
+      "title": "Analyst User Manual",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": true,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": [
+          "deprecation_pattern:\\barchive\\b"
+        ]
+      },
+      "references": 2
+    },
+    {
+      "path": "nlp_engine/nlp_engine_deployment/docs/technical-architecture.md",
+      "name": "technical-architecture.md",
+      "size": 10615,
+      "mtime": 1755195523.0,
+      "hash": "f02198229a221b91168b8cdcafe31b8bb3cd11081fd30192f89528a7daeb12cb",
+      "title": "Technical Architecture Guide - NLP Engine Package",
+      "flags": {
+        "is_placeholder": false,
+        "is_deprecated": false,
+        "is_short": false,
+        "version_hint": null,
+        "reasons": []
+      },
+      "references": 2
+    }
+  ]
+}

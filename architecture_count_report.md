@@ -1,0 +1,473 @@
+# Architecture Count Report
+
+Systems: 23
+Subsystems: 30
+Modules (Python .py): 778
+Processes (total): 161 — Python: 131, Shell: 30
+Fluxes/Flows: 211
+
+## Notes on Heuristics
+- Systems: top-level code directories containing packages or substantial Python code.
+- Subsystems: immediate subpackages/code dirs inside each system (init file or multiple .py files).
+- Modules: Python files (.py) excluding tests and vendor/temp directories.
+- Processes: Python files with `if __name__ == "__main__":` and shell scripts (*.sh).
+- Fluxes/Flows: files whose names or contents include keywords like flow, workflow, pipeline, orchestr*, choreograph*, saga, dag, flux.
+
+## Systems
+- Nueva carpeta con elementos
+- adaptive_feedback_system
+- auth
+- causal_detection
+- config
+- config_consolidated
+- dashboard
+- farfan
+- ingestion_engine
+- microservices_framework
+- models
+- nlp_engine
+- orchestration
+- pdt_client
+- processing
+- query_optimization
+- retrieval_engine
+- schemas
+- semantic_reranking
+- src
+- tests
+- tests_consolidated
+- tracing
+
+## Subsystems
+- pdt_client:
+- tracing:
+- config:
+- auth:
+- processing:
+- tests:
+  - tests/integration
+  - tests/performance
+  - tests/stress
+  - tests/unit
+- tests_consolidated:
+- config_consolidated:
+- nlp_engine:
+  - nlp_engine/evidence
+  - nlp_engine/ingestion
+  - nlp_engine/models
+  - nlp_engine/nlp_engine_deployment
+  - nlp_engine/processing
+  - nlp_engine/scoring
+- models:
+- schemas:
+- farfan:
+  - farfan/adapters
+  - farfan/core
+  - farfan/microservices
+  - farfan/schemas
+  - farfan/utils
+- dashboard:
+  - dashboard/callbacks
+  - dashboard/components
+  - dashboard/data
+  - dashboard/layouts
+  - dashboard/utils
+- retrieval_engine:
+- causal_detection:
+- query_optimization:
+- microservices_framework:
+  - microservices_framework/contracts
+  - microservices_framework/metrics
+  - microservices_framework/quality_gates
+  - microservices_framework/registry
+  - microservices_framework/tracing
+- ingestion_engine:
+- semantic_reranking:
+- orchestration:
+- adaptive_feedback_system:
+- Nueva carpeta con elementos:
+- src:
+  - src/catalog
+  - src/classification
+  - src/mapping
+  - src/models
+  - src/validation
+
+## Processes
+### Python Entrypoints
+- acupuntura_institucional.py
+- audit_missing_imports.py
+- auth/cli.py
+- causal_detection/causal_graph.py
+- comprehensive_audit_script.py
+- config/rubric_validator.py
+- config_consolidated/rubric_validator.py
+- consolidation_demo.py
+- count_architecture_entities.py
+- dashboard/app.py
+- demo.py
+- demo_adaptive_feedback.py
+- demo_adaptive_system.py
+- dependency_audit_comprehensive.py
+- dependency_audit_simple.py
+- dependency_install_fix.py
+- detect_circular_imports.py
+- distributed_processor.py
+- docs_audit.py
+- evidence_processor.py
+- example_microservice.py
+- example_usage.py
+- example_usage_embeddings.py
+- examples/adaptive_scoring_example.py
+- examples/advanced_usage.py
+- examples/basic_usage.py
+- examples/client_batch_processing.py
+- examples/client_monitoring.py
+- examples/client_usage_advanced.py
+- examples/client_usage_basic.py
+- examples/demo_classification.py
+- examples/demo_mapping_usage.py
+- examples/demo_usage.py
+- examples/embedding_generator_example.py
+- examples/intelligent_ocr_example.py
+- examples/pipeline_example.py
+- examples/pydantic_migration_example.py
+- examples/report_compiler_example.py
+- examples/table_extraction_fallback_demo.py
+- examples/usage_example.py
+- examples_consolidated/adaptive_scoring_example.py
+- examples_consolidated/advanced_usage.py
+- examples_consolidated/basic_usage.py
+- examples_consolidated/client_batch_processing.py
+- examples_consolidated/client_monitoring.py
+- examples_consolidated/client_usage_advanced.py
+- examples_consolidated/client_usage_basic.py
+- examples_consolidated/demo_classification.py
+- examples_consolidated/demo_mapping_usage.py
+- examples_consolidated/demo_usage.py
+- examples_consolidated/intelligent_ocr_example.py
+- examples_consolidated/pipeline_example.py
+- examples_consolidated/pydantic_migration_example.py
+- examples_consolidated/report_compiler_example.py
+- examples_consolidated/table_extraction_fallback_demo.py
+- examples_consolidated/usage_example.py
+- farfan/adapters/dashboard/app.py
+- farfan/core/auth/cli.py
+- farfan/core/causal_detection/causal_graph.py
+- farfan/core/ingestion_engine/choreography_main.py
+- farfan/core/nlp_engine/nlp_engine_deployment/acupuntura_institucional.py
+- farfan/core/nlp_engine/nlp_engine_deployment/consolidation_demo.py
+- farfan/core/nlp_engine/nlp_engine_deployment/dashboard/app.py
+- farfan/core/nlp_engine/nlp_engine_deployment/demo.py
+- farfan/core/nlp_engine/nlp_engine_deployment/distributed_processor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/evidence_processor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/example_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/advanced_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/basic_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_classification.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_mapping_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/pipeline_example.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/report_compiler_example.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/usage_example.py
+- farfan/core/nlp_engine/nlp_engine_deployment/main.py
+- farfan/core/nlp_engine/nlp_engine_deployment/repository_consolidation.py
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/create_sample_db.py
+- farfan/core/nlp_engine/nlp_engine_deployment/src/pdt_evaluation_system.py
+- farfan/core/nlp_engine/nlp_engine_deployment/system_analysis.py
+- farfan/core/nlp_engine/nlp_engine_deployment/validate_installation.py
+- farfan/core/nlp_engine/nlp_engine_deployment/validate_system.py
+- fix_logger.py
+- full_audit_report.py
+- generate_file_hashes.py
+- ingestion_engine/choreography_main.py
+- main.py
+- main_minimal.py
+- main_new.py
+- main_optimized.py
+- main_orchestrated.py
+- monitor.py
+- nlp_engine/nlp_engine_deployment/acupuntura_institucional.py
+- nlp_engine/nlp_engine_deployment/consolidation_demo.py
+- nlp_engine/nlp_engine_deployment/dashboard/app.py
+- nlp_engine/nlp_engine_deployment/demo.py
+- nlp_engine/nlp_engine_deployment/distributed_processor.py
+- nlp_engine/nlp_engine_deployment/evidence_processor.py
+- nlp_engine/nlp_engine_deployment/example_usage.py
+- nlp_engine/nlp_engine_deployment/examples/advanced_usage.py
+- nlp_engine/nlp_engine_deployment/examples/basic_usage.py
+- nlp_engine/nlp_engine_deployment/examples/demo_classification.py
+- nlp_engine/nlp_engine_deployment/examples/demo_mapping_usage.py
+- nlp_engine/nlp_engine_deployment/examples/demo_usage.py
+- nlp_engine/nlp_engine_deployment/examples/pipeline_example.py
+- nlp_engine/nlp_engine_deployment/examples/report_compiler_example.py
+- nlp_engine/nlp_engine_deployment/examples/usage_example.py
+- nlp_engine/nlp_engine_deployment/main.py
+- nlp_engine/nlp_engine_deployment/repository_consolidation.py
+- nlp_engine/nlp_engine_deployment/scripts/create_sample_db.py
+- nlp_engine/nlp_engine_deployment/src/pdt_evaluation_system.py
+- nlp_engine/nlp_engine_deployment/system_analysis.py
+- nlp_engine/nlp_engine_deployment/validate_installation.py
+- nlp_engine/nlp_engine_deployment/validate_system.py
+- orchestration_demo.py
+- repository_consolidation.py
+- scripts/create_sample_db.py
+- scripts_consolidated/create_sample_db.py
+- src/bidirectional_module_connector.py
+- src/evaluation_driven_architecture.py
+- src/pdt_evaluation_system.py
+- syntax_validator.py
+- system_analysis.py
+- update_imports.py
+- validate_adaptive_system.py
+- validate_conjunctive_integration.py
+- validate_installation.py
+- validate_predictive_system.py
+- validate_reorganization.py
+- validate_rubric_yaml.py
+- validate_system.py
+
+### Shell Scripts
+- deployment/scripts/deploy.sh
+- deployment/scripts/monitoring-setup.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/deployment/scripts/deploy.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/deployment/scripts/monitoring-setup.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/build_wheel.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/export_requirements.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/generate_sbom.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/repro_check.sh
+- farfan/core/nlp_engine/nlp_engine_deployment/scripts/scan_image.sh
+- generate_file_hashes.sh
+- nlp_engine/nlp_engine_deployment/deployment/scripts/deploy.sh
+- nlp_engine/nlp_engine_deployment/deployment/scripts/monitoring-setup.sh
+- nlp_engine/nlp_engine_deployment/scripts/build_wheel.sh
+- nlp_engine/nlp_engine_deployment/scripts/export_requirements.sh
+- nlp_engine/nlp_engine_deployment/scripts/generate_sbom.sh
+- nlp_engine/nlp_engine_deployment/scripts/repro_check.sh
+- nlp_engine/nlp_engine_deployment/scripts/scan_image.sh
+- recovery.sh
+- scripts/automated_checkpoints.sh
+- scripts/build_wheel.sh
+- scripts/export_requirements.sh
+- scripts/generate_sbom.sh
+- scripts/repro_check.sh
+- scripts/scan_image.sh
+- scripts_consolidated/build_wheel.sh
+- scripts_consolidated/export_requirements.sh
+- scripts_consolidated/generate_sbom.sh
+- scripts_consolidated/repro_check.sh
+- scripts_consolidated/scan_image.sh
+- start_optimized.sh
+
+## Fluxes / Flows
+- Nueva carpeta con elementos/advanced_airflow_orchestrator.py
+- Nueva carpeta con elementos/advanced_event_choreography.py
+- Nueva carpeta con elementos/enhanced_core_orchestrator.py
+- Nueva carpeta con elementos/kubernetes_istio_integration.py
+- Nueva carpeta con elementos/optimization_engine.py
+- acupuntura_institucional.py
+- adaptive_feedback_integration.py
+- adaptive_feedback_system/metrics_collector.py
+- adaptive_feedback_system/stream_processor.py
+- causal_detection/__init__.py
+- causal_detection/causal_graph.py
+- causal_detection/pipeline_integration.py
+- count_architecture_entities.py
+- docker-compose-choreography.yml
+- docker-compose.yml
+- example_usage_embeddings.py
+- examples/basic_usage.py
+- examples/client_usage_advanced.py
+- examples/demo_classification.py
+- examples/demo_mapping_usage.py
+- examples/demo_usage.py
+- examples/intelligent_ocr_example.py
+- examples/pipeline_example.py
+- examples/report_compiler_example.py
+- examples_consolidated/basic_usage.py
+- examples_consolidated/client_usage_advanced.py
+- examples_consolidated/demo_classification.py
+- examples_consolidated/demo_mapping_usage.py
+- examples_consolidated/demo_usage.py
+- examples_consolidated/intelligent_ocr_example.py
+- examples_consolidated/pipeline_example.py
+- examples_consolidated/report_compiler_example.py
+- farfan/adapters/processing/chunk_extractor.py
+- farfan/adapters/processing/conjunctive_model.py
+- farfan/adapters/processing/document_processor.py
+- farfan/adapters/processing/embedding_generator.py
+- farfan/adapters/processing/evidence_retriever.py
+- farfan/adapters/processing/report_compiler.py
+- farfan/adapters/processing/scorer.py
+- farfan/core/causal_detection/__init__.py
+- farfan/core/causal_detection/causal_graph.py
+- farfan/core/causal_detection/pipeline_integration.py
+- farfan/core/ingestion_engine/choreography_engine.py
+- farfan/core/ingestion_engine/choreography_handlers.py
+- farfan/core/ingestion_engine/choreography_main.py
+- farfan/core/ingestion_engine/event_schemas.py
+- farfan/core/ingestion_engine/normative_validator.py
+- farfan/core/ingestion_engine/table_extractor.py
+- farfan/core/nlp_engine/__init__.py
+- farfan/core/nlp_engine/causal_analysis.py
+- farfan/core/nlp_engine/document_processor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/causal_detection/__init__.py
+- farfan/core/nlp_engine/nlp_engine_deployment/causal_detection/pipeline_integration.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/advanced_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_classification.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_mapping_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/demo_usage.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/pipeline_example.py
+- farfan/core/nlp_engine/nlp_engine_deployment/examples/report_compiler_example.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/__init__.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/causal_analysis.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/document_processor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/pipeline.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/processors.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/report_compiler.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/scoring.py
+- farfan/core/nlp_engine/nlp_engine_deployment/nlp_engine/traceability.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/chunk_extractor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/document_processor.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/embedding_generator.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/evidence_retriever.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/report_compiler.py
+- farfan/core/nlp_engine/nlp_engine_deployment/processing/scorer.py
+- farfan/core/nlp_engine/nlp_engine_deployment/query_optimization/__init__.py
+- farfan/core/nlp_engine/nlp_engine_deployment/query_optimization/domain_vocabulary.py
+- farfan/core/nlp_engine/nlp_engine_deployment/query_optimization/search_integration.py
+- farfan/core/nlp_engine/nlp_engine_deployment/repository_consolidation.py
+- farfan/core/nlp_engine/nlp_engine_deployment/semantic_reranking/reranker.py
+- farfan/core/nlp_engine/nlp_engine_deployment/src/catalog/question_catalog.py
+- farfan/core/nlp_engine/nlp_engine_deployment/src/classification/classifier.py
+- farfan/core/nlp_engine/nlp_engine_deployment/src/classification/rules.py
+- farfan/core/nlp_engine/nlp_engine_deployment/src/validation/mapping_validator.py
+- farfan/core/nlp_engine/nlp_engine_deployment/system_analysis.py
+- farfan/core/nlp_engine/nlp_engine_deployment/tracing/decorators.py
+- farfan/core/nlp_engine/nlp_engine_deployment/validate_system.py
+- farfan/core/nlp_engine/pipeline.py
+- farfan/core/nlp_engine/processors.py
+- farfan/core/nlp_engine/report_compiler.py
+- farfan/core/nlp_engine/scoring.py
+- farfan/core/nlp_engine/traceability.py
+- farfan/core/semantic_reranking/reranker.py
+- farfan/microservices/__init__.py
+- farfan/microservices/framework/contracts/events.py
+- farfan/microservices/framework/quality_gates/schema_gates.py
+- farfan/microservices/framework/tracing/ray_integration.py
+- farfan/microservices/monitoring/choreography_rules.yml
+- farfan/microservices/monitoring/prometheus.yml
+- farfan/microservices/orchestration/__init__.py
+- farfan/microservices/orchestration/compensation_engine.py
+- farfan/microservices/orchestration/contract_validator.py
+- farfan/microservices/orchestration/core_orchestrator.py
+- farfan/microservices/orchestration/dependency_manager.py
+- farfan/microservices/orchestration/event_bus.py
+- farfan/microservices/orchestration/event_choreography.py
+- farfan/microservices/orchestration/integration_adapter.py
+- farfan/microservices/orchestration/models.py
+- farfan/microservices/orchestration/step_handlers.py
+- farfan/microservices/orchestration/telemetry_collector.py
+- farfan/microservices/orchestration/workflow_definitions.py
+- farfan/microservices/orchestration/workflow_engine.py
+- farfan/microservices/orchestration/workflow_orchestrator.py
+- farfan/microservices/tracing/decorators.py
+- full_audit_report.py
+- ingestion_engine/choreography_engine.py
+- ingestion_engine/choreography_handlers.py
+- ingestion_engine/choreography_main.py
+- ingestion_engine/embeddings_pdt_processor.py
+- ingestion_engine/event_schemas.py
+- ingestion_engine/normative_validator.py
+- ingestion_engine/table_extractor.py
+- main_orchestrated.py
+- microservices_framework/contracts/events.py
+- microservices_framework/quality_gates/schema_gates.py
+- microservices_framework/tracing/ray_integration.py
+- monitoring/choreography_rules.yml
+- monitoring/otel-collector-config.yml
+- monitoring/prometheus.yml
+- nlp_engine/__init__.py
+- nlp_engine/causal_analysis.py
+- nlp_engine/document_processor.py
+- nlp_engine/nlp_engine_deployment/causal_detection/__init__.py
+- nlp_engine/nlp_engine_deployment/causal_detection/pipeline_integration.py
+- nlp_engine/nlp_engine_deployment/examples/advanced_usage.py
+- nlp_engine/nlp_engine_deployment/examples/demo_classification.py
+- nlp_engine/nlp_engine_deployment/examples/demo_mapping_usage.py
+- nlp_engine/nlp_engine_deployment/examples/demo_usage.py
+- nlp_engine/nlp_engine_deployment/examples/pipeline_example.py
+- nlp_engine/nlp_engine_deployment/examples/report_compiler_example.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/__init__.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/causal_analysis.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/document_processor.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/pipeline.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/processors.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/report_compiler.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/scoring.py
+- nlp_engine/nlp_engine_deployment/nlp_engine/traceability.py
+- nlp_engine/nlp_engine_deployment/processing/chunk_extractor.py
+- nlp_engine/nlp_engine_deployment/processing/document_processor.py
+- nlp_engine/nlp_engine_deployment/processing/embedding_generator.py
+- nlp_engine/nlp_engine_deployment/processing/evidence_retriever.py
+- nlp_engine/nlp_engine_deployment/processing/report_compiler.py
+- nlp_engine/nlp_engine_deployment/processing/scorer.py
+- nlp_engine/nlp_engine_deployment/query_optimization/__init__.py
+- nlp_engine/nlp_engine_deployment/query_optimization/domain_vocabulary.py
+- nlp_engine/nlp_engine_deployment/query_optimization/search_integration.py
+- nlp_engine/nlp_engine_deployment/repository_consolidation.py
+- nlp_engine/nlp_engine_deployment/semantic_reranking/reranker.py
+- nlp_engine/nlp_engine_deployment/src/catalog/question_catalog.py
+- nlp_engine/nlp_engine_deployment/src/classification/classifier.py
+- nlp_engine/nlp_engine_deployment/src/classification/rules.py
+- nlp_engine/nlp_engine_deployment/src/validation/mapping_validator.py
+- nlp_engine/nlp_engine_deployment/system_analysis.py
+- nlp_engine/nlp_engine_deployment/tracing/decorators.py
+- nlp_engine/nlp_engine_deployment/validate_system.py
+- nlp_engine/pipeline.py
+- nlp_engine/processors.py
+- nlp_engine/report_compiler.py
+- nlp_engine/scoring.py
+- nlp_engine/traceability.py
+- orchestration/__init__.py
+- orchestration/advanced_loader.py
+- orchestration/airflow_orchestrator.py
+- orchestration/compensation_engine.py
+- orchestration/contract_validator.py
+- orchestration/core_orchestrator.py
+- orchestration/dependency_manager.py
+- orchestration/event_bus.py
+- orchestration/event_choreography.py
+- orchestration/integration_adapter.py
+- orchestration/models.py
+- orchestration/monitoring_stack.py
+- orchestration/process_inventory.py
+- orchestration/step_handlers.py
+- orchestration/telemetry_collector.py
+- orchestration/workflow_definitions.py
+- orchestration/workflow_engine.py
+- orchestration/workflow_orchestrator.py
+- orchestration_demo.py
+- processing/chunk_extractor.py
+- processing/conjunctive_model.py
+- processing/document_processor.py
+- processing/embedding_generator.py
+- processing/evidence_retriever.py
+- processing/report_compiler.py
+- processing/scorer.py
+- query_optimization/__init__.py
+- query_optimization/domain_vocabulary.py
+- query_optimization/search_integration.py
+- repository_consolidation.py
+- semantic_reranking/reranker.py
+- src/bidirectional_module_connector.py
+- src/catalog/question_catalog.py
+- src/classification/classifier.py
+- src/classification/rules.py
+- src/evaluation_driven_architecture.py
+- src/validation/mapping_validator.py
+- system_analysis.py
+- tracing/decorators.py
+- update_imports.py
+- validate_reorganization.py
+- validate_system.py

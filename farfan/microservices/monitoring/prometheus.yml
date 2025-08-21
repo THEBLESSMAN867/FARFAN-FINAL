@@ -1,0 +1,90 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "choreography_rules.yml"
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Event-driven choreography service
+  - job_name: 'choreography-service'
+    static_configs:
+      - targets: ['choreography-service:8000']
+    scrape_interval: 10s
+    metrics_path: /metrics
+
+  # PDT Processing Service
+  - job_name: 'pdt-processing-service'
+    static_configs:
+      - targets: ['pdt-processing-service:8001']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # Contract Registry Service  
+  - job_name: 'contract-registry'
+    static_configs:
+      - targets: ['contract-registry:8001']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Redis metrics
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    scrape_interval: 15s
+
+  # Pulsar metrics
+  - job_name: 'pulsar'
+    static_configs:
+      - targets: ['pulsar:8080']
+    scrape_interval: 15s
+    metrics_path: /metrics
+
+  # Celery worker metrics
+  - job_name: 'celery'
+    static_configs:
+      - targets: ['celery-worker:9540']
+    scrape_interval: 15s
+    metrics_path: /metrics
+
+  # Ray Cluster Metrics
+  - job_name: 'ray-cluster'
+    static_configs:
+      - targets: ['ray-head:8265']
+    metrics_path: '/api/prometheus_metrics'
+    scrape_interval: 30s
+
+  # OpenTelemetry Collector
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['otel-collector:8889']
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+
+  # Service Discovery via Consul (if using)
+  - job_name: 'consul-services'
+    consul_sd_configs:
+      - server: 'registry:8500'
+        services: []
+    relabel_configs:
+      - source_labels: [__meta_consul_service]
+        target_label: job
+      - source_labels: [__meta_consul_service_address]
+        target_label: __address__
+      - source_labels: [__meta_consul_service_port]
+        target_label: __address__
+        regex: (.+)
+        replacement: ${1}:${__meta_consul_service_port}

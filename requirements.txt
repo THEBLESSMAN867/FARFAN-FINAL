@@ -1,0 +1,158 @@
+# Core runtime dependencies - FARFAN PDT Ingestion System
+# Production requirements with exact version pins for reproducibility
+
+# Configuration management
+pydantic==2.11.7
+pydantic-settings==2.1.0
+python-dotenv==1.0.1
+email-validator==2.2.0
+
+# PDF processing and document handling
+PyMuPDF==1.24.14
+pdfplumber==0.10.3
+pypdf2==3.0.1
+
+# Table extraction and data processing
+camelot-py[cv]==0.11.0
+tabula-py==2.8.2
+pandas==2.2.3
+numpy==1.26.4
+
+# OCR capabilities
+pytesseract==0.3.10
+opencv-python==4.8.1.78
+Pillow==10.4.0
+
+# Cloud OCR Services
+google-cloud-vision==3.4.4
+google-cloud-storage==2.17.0
+google-cloud-pubsub==2.18.4
+google-cloud-bigquery==3.25.0
+
+# Text processing and NLP
+spacy==3.7.6
+es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.7.0/es_core_news_sm-3.7.0-py3-none-any.whl
+ftfy==6.1.3
+unidecode==1.3.8
+textstat==0.7.3
+
+# Machine learning and predictive modeling
+scikit-learn==1.5.2
+scipy==1.13.1
+joblib==1.4.2
+sentence-transformers==2.7.0
+
+# Serialization and data formats
+orjson==3.10.7
+ujson==5.10.0
+PyYAML==6.0.2
+
+# Database connectivity
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+
+# Utilities and logging
+setuptools<81.0.0
+structlog==24.4.0
+
+# Distributed computing
+ray[default]==2.34.0
+
+# Apache Airflow (removed from default runtime to avoid dependency conflicts with FastAPI/Pydantic v2)
+# Move Airflow to a separate environment or dedicated requirements file if needed.
+# kubernetes client can remain optional for other components
+kubernetes==29.0.0
+
+# Service discovery and coordination
+etcd3==0.12.0
+python-consul==1.1.0
+
+# Distributed tracing and monitoring
+jaeger-client==4.8.0
+opentracing==2.4.0
+py-zipkin==0.21.0
+
+# Web framework and API
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+gunicorn==23.0.0
+starlette==0.38.5
+
+# HTTP client libraries
+httpx==0.27.2
+requests==2.32.3
+
+# Monitoring and metrics
+prometheus-client==0.21.0
+
+# Stream processing
+kafka-python==2.0.2
+confluent-kafka==2.5.3
+
+# Caching and session storage
+redis[hiredis]==5.0.8
+aioredis==2.0.1
+
+# Authentication and security
+PyJWT==2.9.0
+cryptography==43.0.1
+passlib[bcrypt]==1.7.4
+
+# Event-driven choreography system
+celery[redis]==5.4.0
+pulsar-client==3.6.1
+tenacity==9.0.0
+circuit-breaker>=0.1.1
+asyncio-mqtt==0.16.2
+aio-pika==9.4.3
+
+# OpenTelemetry instrumentation for distributed tracing
+opentelemetry-api==1.27.0
+opentelemetry-sdk==1.27.0
+opentelemetry-exporter-jaeger-thrift==1.21.0
+opentelemetry-exporter-prometheus==0.48b0
+opentelemetry-instrumentation-fastapi==0.48b0
+opentelemetry-instrumentation-requests==0.48b0
+opentelemetry-instrumentation-sqlalchemy==0.48b0
+opentelemetry-instrumentation-httpx==0.48b0
+opentelemetry-instrumentation-logging==0.48b0
+opentelemetry-exporter-otlp==1.27.0
+opentelemetry-propagator-b3==1.27.0
+opentelemetry-propagator-jaeger==1.27.0
+opentelemetry-semantic-conventions==0.48b0
+
+# Contract testing and validation
+jsonschema==4.23.0
+deepdiff==8.0.1
+hypothesis==6.112.1
+faker==30.3.0
+
+# Pre-commit and code quality tools
+pre-commit==3.6.0
+ruff==0.1.7
+isort==5.12.0
+mypy==1.7.1
+bandit==1.7.5
+
+# Performance testing dependencies
+pytest-benchmark>=4.0.0
+
+# Performance and monitoring
+psutil==6.0.0
+memory-profiler==0.61.0
+
+# Advanced encoding detection and text processing
+charset-normalizer==3.4.0
+cchardet==2.1.7
+
+# Multi-criteria decision analysis and statistical methods
+
+# Google Cloud services
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+google-cloud-core==2.4.1
+google-cloud-iam==2.15.2
+
+# Type checking and validation helpers
+typing-extensions==4.12.2

@@ -1,0 +1,36 @@
+target-version = "py310"
+line-length = 88
+select = [
+    "ALL"  # Enable all rules for aggressive linting
+]
+ignore = [
+    "E501",   # line too long, handled by black/ruff-format
+    "COM812", # trailing comma missing, handled by ruff-format
+    "ISC001", # single line implicit string concatenation, conflicts with formatter
+    "D100",   # missing docstring in public module
+    "D101",   # missing docstring in public class
+    "D102",   # missing docstring in public method
+    "D103",   # missing docstring in public function
+    "D104",   # missing docstring in public package
+    "D105",   # missing docstring in magic method
+    "D107",   # missing docstring in __init__
+    "ANN101", # missing type annotation for self
+    "ANN102", # missing type annotation for cls
+    "S101",   # use of assert detected
+    "T201",   # print found
+    "T203",   # pprint found
+    "PLR0913", # too many arguments
+    "PLR0912", # too many branches
+    "PLR0915", # too many statements
+]
+
+[per-file-ignores]
+"tests/*" = ["S101", "PT011", "PT012"]
+"examples/*" = ["T201", "S101"]
+"scripts/*" = ["T201", "S101"]
+
+[mccabe]
+max-complexity = 10
+
+[flake8-quotes]
+docstring-quotes = "double"

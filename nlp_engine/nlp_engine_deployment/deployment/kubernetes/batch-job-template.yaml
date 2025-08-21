@@ -1,0 +1,137 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: policy-analysis-batch-job
+  namespace: nlp-processing
+  labels:
+    app: batch-analysis
+    type: policy-processing
+spec:
+  parallelism: 5
+  completions: 50
+  backoffLimit: 3
+  activeDeadlineSeconds: 7200 # 2 hours
+  template:
+    metadata:
+      labels:
+        app: batch-analysis
+        type: policy-processing
+    spec:
+      serviceAccountName: nlp-processing-ksa
+      restartPolicy: Never
+      containers:
+      - name: policy-analyzer
+        image: gcr.io/PROJECT_ID/nlp-policy-analysis-batch-processor:latest
+        env:
+        - name: PROJECT_ID
+          value: "PROJECT_ID"
+        - name: BATCH_SIZE
+          value: "10"
+        - name: JOB_TYPE
+          value: "institutional_capacity_analysis"
+        - name: INPUT_BUCKET
+          value: "nlp-policy-analysis-documents-processed-HASH"
+        - name: OUTPUT_DATASET
+          value: "policy_analysis"
+        - name: VERTEX_AI_REGION
+          value: "us-central1"
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+          limits:
+            memory: "16Gi"
+            cpu: "8"
+        volumeMounts:
+        - name: temp-processing
+          mountPath: /tmp/batch
+      volumes:
+      - name: temp-processing
+        emptyDir:
+          sizeLimit: 50Gi
+      nodeSelector:
+        tier: primary
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: daily-policy-analysis
+  namespace: nlp-processing
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  jobTemplate:
+    spec:
+      parallelism: 3
+      completions: 10
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600 # 1 hour
+      template:
+        metadata:
+          labels:
+            app: scheduled-analysis
+            type: daily-processing
+        spec:
+          serviceAccountName: nlp-processing-ksa
+          restartPolicy: Never
+          containers:
+          - name: daily-analyzer
+            image: gcr.io/PROJECT_ID/nlp-policy-analysis-batch-processor:latest
+            env:
+            - name: PROJECT_ID
+              value: "PROJECT_ID"
+            - name: JOB_TYPE
+              value: "daily_analysis"
+            - name: ANALYSIS_DATE
+              value: "$(date -d yesterday +%Y-%m-%d)"
+            resources:
+              requests:
+                memory: "2Gi"
+                cpu: "1"
+              limits:
+                memory: "8Gi"
+                cpu: "4"
+          nodeSelector:
+            tier: primary
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: weekly-performance-report
+  namespace: nlp-processing
+spec:
+  schedule: "0 6 * * 1"  # Weekly on Monday at 6 AM
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: performance-report
+            type: analytics
+        spec:
+          serviceAccountName: nlp-processing-ksa
+          restartPolicy: Never
+          containers:
+          - name: report-generator
+            image: gcr.io/PROJECT_ID/nlp-policy-analysis-analytics:latest
+            env:
+            - name: PROJECT_ID
+              value: "PROJECT_ID"
+            - name: REPORT_TYPE
+              value: "weekly_performance"
+            - name: BIGQUERY_DATASET
+              value: "policy_analysis"
+            - name: OUTPUT_BUCKET
+              value: "nlp-policy-analysis-documents-processed-HASH"
+            resources:
+              requests:
+                memory: "1Gi"
+                cpu: "500m"
+              limits:
+                memory: "4Gi"
+                cpu: "2"
+          nodeSelector:
+            tier: primary
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 2

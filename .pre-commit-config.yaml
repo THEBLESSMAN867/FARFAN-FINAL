@@ -1,0 +1,131 @@
+repos:
+  # Pre-commit hooks for general file quality
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--multi]
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: debug-statements
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: pretty-format-json
+        args: [--autofix]
+
+  # Ruff for fast Python linting and formatting (replaces flake8, isort, etc.)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.14
+    hooks:
+      - id: ruff
+        name: ruff lint
+        args: [--fix, --exit-non-zero-on-fix, --show-fixes]
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        types_or: [python, pyi]
+
+  # Black for consistent code formatting
+  - repo: https://github.com/psf/black
+    rev: 23.12.1
+    hooks:
+      - id: black
+        name: black formatter
+        language_version: python3
+        args: [--line-length=88]
+
+  # MyPy for static type checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.8.0
+    hooks:
+      - id: mypy
+        name: mypy static type checker
+        additional_dependencies: [
+          types-PyYAML, 
+          types-requests, 
+          types-setuptools,
+          pydantic
+        ]
+        args: [
+          --ignore-missing-imports, 
+          --strict-optional,
+          --warn-redundant-casts,
+          --warn-unused-ignores,
+          --warn-return-any,
+          --warn-unreachable
+        ]
+
+  # Bandit for security linting
+  - repo: https://github.com/pycqa/bandit
+    rev: 1.7.5
+    hooks:
+      - id: bandit
+        name: bandit security linter
+        args: [
+          "-r", ".", 
+          "-f", "json", 
+          "-o", "bandit-report.json",
+          "--severity-level", "medium",
+          "--confidence-level", "medium"
+        ]
+        exclude: ^tests/|^examples/|^scripts/
+
+  # Additional Python quality checks
+  - repo: https://github.com/pycqa/pydocstyle
+    rev: 6.3.0
+    hooks:
+      - id: pydocstyle
+        name: pydocstyle docstring checker
+        args: [--convention=google]
+        exclude: ^tests/|^examples/|^scripts/
+
+  # Safety check for known security vulnerabilities in packages
+  - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
+    rev: v1.3.2
+    hooks:
+      - id: python-safety-dependencies-check
+        name: safety vulnerability check
+
+  # YAML/JSON specific linting
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.33.0
+    hooks:
+      - id: yamllint
+        name: yamllint
+        args: [
+          -c, .yamllint.yml,
+          --strict
+        ]
+
+  # Dockerfile linting
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint-docker
+        name: hadolint dockerfile linter
+
+  # Shell script linting
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.9.0.6
+    hooks:
+      - id: shellcheck
+        name: shellcheck shell script linter
+
+  # Conventional commits
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.0.0
+    hooks:
+      - id: conventional-pre-commit
+        name: conventional commit format
+        stages: [commit-msg]

@@ -1,0 +1,209 @@
+version: '3.8'
+
+services:
+  # Apache Pulsar for pub/sub messaging
+  pulsar:
+    image: apachepulsar/pulsar:3.1.1
+    container_name: pdt-pulsar
+    command: >
+      sh -c "
+      bin/pulsar standalone
+      "
+    ports:
+      - "6650:6650"  # Pulsar broker
+      - "8080:8080"  # Pulsar admin
+    volumes:
+      - pulsar-data:/pulsar/data
+    environment:
+      - PULSAR_MEM="-Xms512m -Xmx512m -XX:MaxDirectMemorySize=256m"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/admin/v2/clusters"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Redis for streams and Celery broker
+  redis:
+    image: redis:7.2-alpine
+    container_name: pdt-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Celery worker for task orchestration
+  celery-worker:
+    build: .
+    container_name: pdt-celery-worker
+    command: >
+      celery -A ingestion_engine.choreography_engine.celery_app worker 
+      --loglevel=info 
+      --concurrency=4
+      --queues=orchestrator,processing,compensation
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+      - PULSAR_SERVICE_URL=pulsar://pulsar:6650
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+      pulsar:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+      - /tmp:/tmp
+    restart: unless-stopped
+
+  # Celery beat scheduler
+  celery-beat:
+    build: .
+    container_name: pdt-celery-beat
+    command: >
+      celery -A ingestion_engine.choreography_engine.celery_app beat 
+      --loglevel=info
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+  # Main choreography service
+  choreography-service:
+    build: .
+    container_name: pdt-choreography-service
+    command: python -m ingestion_engine.choreography_main
+    environment:
+      - PULSAR_SERVICE_URL=pulsar://pulsar:6650
+      - REDIS_URL=redis://redis:6379
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    ports:
+      - "8000:8000"  # Prometheus metrics
+    depends_on:
+      redis:
+        condition: service_healthy
+      pulsar:
+        condition: service_healthy
+      celery-worker:
+        condition: service_started
+    volumes:
+      - ./:/app
+      - /tmp:/tmp
+      - /var/log:/var/log
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # FastAPI web service
+  web-service:
+    build: .
+    container_name: pdt-web-service
+    command: >
+      uvicorn ingestion_engine.choreography_main:create_choreography_app 
+      --host 0.0.0.0 
+      --port 8080 
+      --reload
+    environment:
+      - PULSAR_SERVICE_URL=pulsar://pulsar:6650
+      - REDIS_URL=redis://redis:6379
+      - CELERY_BROKER_URL=redis://redis:6379/1
+    ports:
+      - "8080:8080"
+    depends_on:
+      choreography-service:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+  # Prometheus for metrics
+  prometheus:
+    image: prom/prometheus:v2.47.2
+    container_name: pdt-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    restart: unless-stopped
+
+  # Grafana for visualization
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: pdt-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+  # Redis Insight for Redis monitoring
+  redis-insight:
+    image: redislabs/redisinsight:latest
+    container_name: pdt-redis-insight
+    ports:
+      - "8001:8001"
+    volumes:
+      - redis-insight-data:/db
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # Pulsar Manager for Pulsar administration
+  pulsar-manager:
+    image: apachepulsar/pulsar-manager:v0.3.0
+    container_name: pdt-pulsar-manager
+    ports:
+      - "9527:9527"
+    environment:
+      - SPRING_CONFIGURATION_FILE=/pulsar-manager/pulsar-manager/application.properties
+    depends_on:
+      pulsar:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pulsar-data:
+    driver: local
+  redis-data:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local
+  redis-insight-data:
+    driver: local
+
+networks:
+  default:
+    name: pdt-choreography-network

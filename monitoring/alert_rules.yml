@@ -1,0 +1,207 @@
+groups:
+  - name: microservices_slo_alerts
+    rules:
+      # High Error Rate Alerts
+      - alert: HighErrorRate
+        expr: sli_error_rate > 0.05
+        for: 2m
+        labels:
+          severity: warning
+          slo: error_rate
+        annotations:
+          summary: "High error rate detected for {{ $labels.service }}"
+          description: "Error rate is {{ $value | humanizePercentage }} which exceeds the 5% threshold"
+          runbook: "https://wiki.company.com/runbooks/high-error-rate"
+
+      - alert: CriticalErrorRate
+        expr: sli_error_rate > 0.10
+        for: 1m
+        labels:
+          severity: critical
+          slo: error_rate
+        annotations:
+          summary: "Critical error rate for {{ $labels.service }}"
+          description: "Error rate is {{ $value | humanizePercentage }} which exceeds the 10% critical threshold"
+
+      # Low Availability Alerts
+      - alert: LowAvailability
+        expr: sli_availability < 0.99
+        for: 2m
+        labels:
+          severity: warning
+          slo: availability
+        annotations:
+          summary: "Low availability for {{ $labels.service }}"
+          description: "Availability is {{ $value | humanizePercentage }} which is below 99% SLO"
+
+      - alert: CriticalAvailability
+        expr: sli_availability < 0.95
+        for: 1m
+        labels:
+          severity: critical
+          slo: availability
+        annotations:
+          summary: "Critical availability issue for {{ $labels.service }}"
+          description: "Availability is {{ $value | humanizePercentage }} which is below 95% critical threshold"
+
+      # High Latency Alerts
+      - alert: HighLatency
+        expr: sli_latency_percentile{percentile="p95"} > 2000
+        for: 5m
+        labels:
+          severity: warning
+          slo: latency
+        annotations:
+          summary: "High P95 latency for {{ $labels.service }}"
+          description: "P95 latency is {{ $value }}ms which exceeds 2000ms threshold"
+
+      - alert: CriticalLatency
+        expr: sli_latency_percentile{percentile="p95"} > 5000
+        for: 2m
+        labels:
+          severity: critical
+          slo: latency
+        annotations:
+          summary: "Critical P95 latency for {{ $labels.service }}"
+          description: "P95 latency is {{ $value }}ms which exceeds 5000ms critical threshold"
+
+      # SLO Status Alerts
+      - alert: SLOViolated
+        expr: slo_status == 0
+        for: 1m
+        labels:
+          severity: critical
+          slo: general
+        annotations:
+          summary: "SLO violated for {{ $labels.slo_name }}"
+          description: "SLO {{ $labels.slo_name }} is in violated state"
+
+      - alert: SLOAtRisk
+        expr: slo_status == 0.5
+        for: 5m
+        labels:
+          severity: warning
+          slo: general
+        annotations:
+          summary: "SLO at risk for {{ $labels.slo_name }}"
+          description: "SLO {{ $labels.slo_name }} is at risk of violation"
+
+      # Error Budget Alerts
+      - alert: ErrorBudgetLow
+        expr: error_budget_remaining < 0.1
+        for: 5m
+        labels:
+          severity: warning
+          slo: error_budget
+        annotations:
+          summary: "Low error budget for {{ $labels.slo_name }}"
+          description: "Error budget remaining is {{ $value | humanizePercentage }} for SLO {{ $labels.slo_name }}"
+
+      - alert: ErrorBudgetExhausted
+        expr: error_budget_remaining <= 0
+        for: 1m
+        labels:
+          severity: critical
+          slo: error_budget
+        annotations:
+          summary: "Error budget exhausted for {{ $labels.slo_name }}"
+          description: "Error budget has been exhausted for SLO {{ $labels.slo_name }}"
+
+  - name: system_alerts
+    rules:
+      # System Resource Alerts
+      - alert: HighCPUUsage
+        expr: system_cpu_utilization > 80
+        for: 5m
+        labels:
+          severity: warning
+          type: system
+        annotations:
+          summary: "High CPU usage on {{ $labels.service }}"
+          description: "CPU usage is {{ $value }}% which exceeds 80% threshold"
+
+      - alert: HighMemoryUsage
+        expr: (system_memory_usage_bytes{type="used"} / system_memory_usage_bytes{type="total"}) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          type: system
+        annotations:
+          summary: "High memory usage on {{ $labels.service }}"
+          description: "Memory usage is {{ $value }}% which exceeds 85% threshold"
+
+      - alert: HighDiskUsage
+        expr: (system_disk_usage_bytes{type="used"} / system_disk_usage_bytes{type="total"}) * 100 > 90
+        for: 10m
+        labels:
+          severity: critical
+          type: system
+        annotations:
+          summary: "High disk usage on {{ $labels.service }}"
+          description: "Disk usage is {{ $value }}% which exceeds 90% threshold"
+
+  - name: ray_cluster_alerts
+    rules:
+      # Ray Cluster Health
+      - alert: RayNodeDown
+        expr: ray_cluster_nodes_total{node_type="all"} < 2
+        for: 2m
+        labels:
+          severity: warning
+          type: ray
+        annotations:
+          summary: "Ray cluster node count low"
+          description: "Ray cluster has {{ $value }} nodes which is below expected minimum"
+
+      - alert: RayHighCPUUtilization
+        expr: (ray_cluster_cpu_cores{status="used"} / ray_cluster_cpu_cores{status="total"}) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          type: ray
+        annotations:
+          summary: "High CPU utilization in Ray cluster"
+          description: "Ray cluster CPU utilization is {{ $value }}%"
+
+      - alert: RayHighMemoryUtilization
+        expr: (ray_cluster_memory_bytes{status="used"} / ray_cluster_memory_bytes{status="total"}) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          type: ray
+        annotations:
+          summary: "High memory utilization in Ray cluster"
+          description: "Ray cluster memory utilization is {{ $value }}%"
+
+  - name: business_alerts
+    rules:
+      # Document Processing Alerts
+      - alert: LowDocumentQuality
+        expr: avg_over_time(pdt_quality_completeness[10m]) < 0.7
+        for: 5m
+        labels:
+          severity: warning
+          type: business
+        annotations:
+          summary: "Low document processing quality"
+          description: "Average document completeness quality is {{ $value | humanizePercentage }} over the last 10 minutes"
+
+      - alert: HighDocumentProcessingFailureRate
+        expr: (rate(pdt_documents_total{status="failed"}[5m]) / rate(pdt_documents_total[5m])) * 100 > 10
+        for: 3m
+        labels:
+          severity: critical
+          type: business
+        annotations:
+          summary: "High document processing failure rate"
+          description: "Document processing failure rate is {{ $value }}% which exceeds 10% threshold"
+
+      - alert: SlowDocumentProcessing
+        expr: histogram_quantile(0.95, pdt_document_processing_duration_seconds) > 300
+        for: 5m
+        labels:
+          severity: warning
+          type: business
+        annotations:
+          summary: "Slow document processing times"
+          description: "P95 document processing time is {{ $value }}s which exceeds 300s threshold"

@@ -1,0 +1,2154 @@
+CIRCULAR IMPORT ANALYSIS REPORT
+==================================================
+
+Analysis performed on: /Users/recovered/Library/Application Support/Tonkotsu/tasks/F.A.R.F.A.N-1.O_pCQRDJhCZTK8kqBj1xICQ
+Total modules analyzed: 483
+Circular dependencies found: 0
+
+No circular dependencies detected.
+
+DETAILED IMPORT GRAPH:
+------------------------------
+adaptive_feedback_integration:
+  -> adaptive_feedback_system
+  -> adaptive_feedback_system.decision_engine
+  -> config_consolidated.settings
+
+auth:
+  -> models
+
+auth.cli:
+  -> config_consolidated.settings
+  -> models
+
+auth.middleware:
+  -> models
+
+auth.providers:
+  -> models
+
+auth.utils:
+  -> models
+
+config:
+  -> config_consolidated.settings
+
+consolidation_demo:
+  -> repository_consolidation
+
+dashboard.app:
+  -> dashboard.callbacks
+  -> dashboard.data.connection
+  -> dashboard.data.pdt_data_adapter
+  -> dashboard.layouts.comprehensive_analysis
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+
+dashboard.callbacks.pdt_analysis_callbacks:
+  -> dashboard.components.adaptive_scoring_display
+  -> dashboard.components.recommendation_display
+  -> dashboard.data.pdt_data_adapter
+
+dashboard.data.connection:
+  -> config_consolidated.settings
+
+dashboard.data.pdt_data_adapter:
+  -> dashboard.data.connection
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+
+dashboard.layouts.comprehensive_analysis:
+  -> dashboard.components.adaptive_scoring_display
+  -> dashboard.components.recommendation_display
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+dashboard.layouts.detailed_analysis:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+dashboard.layouts.evidence_explorer:
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.data.connection
+
+dashboard.layouts.overview:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+dashboard.utils.export:
+  -> dashboard.data.connection
+
+demo:
+  -> evidence_processor
+
+demo_adaptive_feedback:
+  -> adaptive_feedback_integration
+  -> adaptive_feedback_system
+  -> adaptive_feedback_system.decision_engine
+  -> adaptive_feedback_system.feedback_loop
+
+example_microservice:
+  -> microservices_framework.contracts.base
+  -> microservices_framework.contracts.events
+  -> microservices_framework.contracts.versioning
+  -> microservices_framework.metrics.alerts
+  -> microservices_framework.metrics.collectors
+  -> microservices_framework.metrics.prometheus_exporter
+  -> microservices_framework.metrics.slo_sli
+  -> microservices_framework.quality_gates.schema_gates
+  -> microservices_framework.registry.service_registry
+  -> microservices_framework.tracing.context
+  -> microservices_framework.tracing.fastapi_middleware
+  -> microservices_framework.tracing.instrumentation
+
+examples.adaptive_scoring_example:
+  -> models.predictive_features
+  -> src.adaptive_scoring_system
+
+examples.client_batch_processing:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples.client_monitoring:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples.client_usage_advanced:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples.client_usage_basic:
+  -> farfan.schemas.api_models
+  -> pdt_client
+
+examples.demo_classification:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.models.evidence
+
+examples.demo_mapping_usage:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+examples.demo_usage:
+  -> causal_detection.pipeline_integration
+  -> farfan.core.causal_detection
+
+examples.intelligent_ocr_example:
+  -> config_consolidated.settings
+  -> farfan.core.ingestion_engine
+  -> ingestion_engine.pdf_reader
+
+examples.pipeline_example:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+examples.report_compiler_example:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+examples.table_extraction_fallback_demo:
+  -> ingestion_engine.models
+  -> ingestion_engine.table_extractor
+
+examples.test_basic_imports:
+  -> config_consolidated.settings
+  -> ingestion_engine.ocr
+
+examples.test_simple_import:
+  -> config_consolidated.settings
+
+examples.usage_example:
+  -> farfan.schemas
+  -> farfan.schemas.vector_db_schema
+  -> models
+  -> models.evidence
+  -> models.metadata
+  -> models.normative_reference
+  -> models.scoring
+
+examples_consolidated.adaptive_scoring_example:
+  -> models.predictive_features
+  -> src.adaptive_scoring_system
+
+examples_consolidated.client_batch_processing:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples_consolidated.client_monitoring:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples_consolidated.client_usage_advanced:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+examples_consolidated.client_usage_basic:
+  -> farfan.schemas.api_models
+  -> pdt_client
+
+examples_consolidated.demo_classification:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.models.evidence
+
+examples_consolidated.demo_mapping_usage:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+examples_consolidated.demo_usage:
+  -> causal_detection.pipeline_integration
+  -> farfan.core.causal_detection
+
+examples_consolidated.intelligent_ocr_example:
+  -> config_consolidated.settings
+  -> farfan.core.ingestion_engine
+  -> ingestion_engine.pdf_reader
+
+examples_consolidated.pipeline_example:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+examples_consolidated.report_compiler_example:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+examples_consolidated.table_extraction_fallback_demo:
+  -> ingestion_engine.models
+  -> ingestion_engine.table_extractor
+
+examples_consolidated.test_basic_imports:
+  -> config_consolidated.settings
+  -> ingestion_engine.ocr
+
+examples_consolidated.test_simple_import:
+  -> config_consolidated.settings
+
+examples_consolidated.usage_example:
+  -> farfan.schemas
+  -> farfan.schemas.vector_db_schema
+  -> models
+  -> models.evidence
+  -> models.metadata
+  -> models.normative_reference
+  -> models.scoring
+
+farfan:
+  -> farfan.core
+  -> farfan.schemas
+
+farfan.adapters.dashboard.app:
+  -> dashboard.callbacks
+  -> dashboard.data.connection
+  -> dashboard.data.pdt_data_adapter
+  -> dashboard.layouts.comprehensive_analysis
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+
+farfan.adapters.dashboard.callbacks.pdt_analysis_callbacks:
+  -> dashboard.components.adaptive_scoring_display
+  -> dashboard.components.recommendation_display
+  -> dashboard.data.pdt_data_adapter
+
+farfan.adapters.dashboard.data.connection:
+  -> config_consolidated.settings
+
+farfan.adapters.dashboard.data.pdt_data_adapter:
+  -> dashboard.data.connection
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+
+farfan.adapters.dashboard.layouts.comprehensive_analysis:
+  -> dashboard.components.adaptive_scoring_display
+  -> dashboard.components.recommendation_display
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+farfan.adapters.dashboard.layouts.detailed_analysis:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+farfan.adapters.dashboard.layouts.evidence_explorer:
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.data.connection
+
+farfan.adapters.dashboard.layouts.overview:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+farfan.adapters.dashboard.utils.export:
+  -> dashboard.data.connection
+
+farfan.adapters.processing.chunk_extractor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.adapters.processing.conjunctive_model:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+farfan.adapters.processing.document_processor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.adapters.processing.embedding_generator:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.adapters.processing.evidence_retriever:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.adapters.processing.report_compiler:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+farfan.adapters.processing.scorer:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+farfan.core.auth:
+  -> models
+
+farfan.core.auth.cli:
+  -> config_consolidated.settings
+  -> models
+
+farfan.core.auth.middleware:
+  -> models
+
+farfan.core.auth.providers:
+  -> models
+
+farfan.core.auth.utils:
+  -> models
+
+farfan.core.ingestion_engine.adaptive_scoring_engine:
+  -> models
+
+farfan.core.ingestion_engine.analytics_enhancement:
+  -> models
+
+farfan.core.ingestion_engine.evaluation_driven_processor:
+  -> models
+
+farfan.core.ingestion_engine.feature_extractor:
+  -> models.predictive_features
+  -> nlp_engine.text_analyzer
+
+farfan.core.ingestion_engine.intelligent_recommendation_engine:
+  -> farfan.schemas.api_models
+  -> models
+
+farfan.core.ingestion_engine.models:
+  -> models.base
+
+farfan.core.ingestion_engine.normalizer:
+  -> models
+
+farfan.core.ingestion_engine.normative_validator:
+  -> models
+
+farfan.core.ingestion_engine.ocr:
+  -> config_consolidated.settings
+
+farfan.core.ingestion_engine.packager:
+  -> models
+
+farfan.core.ingestion_engine.structure_parser:
+  -> models
+
+farfan.core.ingestion_engine.table_extractor:
+  -> models
+
+farfan.core.ingestion_engine.validator:
+  -> models
+
+farfan.core.nlp_engine:
+  -> retrieval_engine
+
+farfan.core.nlp_engine.causal_analysis:
+  -> ingestion_engine.exception_telemetry
+
+farfan.core.nlp_engine.evaluation:
+  -> models
+
+farfan.core.nlp_engine.evidence.evidence_generator:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.ingestion.pdf_processor:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.config:
+  -> config_consolidated.settings
+
+farfan.core.nlp_engine.nlp_engine_deployment.consolidation_demo:
+  -> repository_consolidation
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.app:
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.data.connection:
+  -> config_consolidated.settings
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.layouts.detailed_analysis:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.layouts.evidence_explorer:
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.data.connection
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.layouts.overview:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+farfan.core.nlp_engine.nlp_engine_deployment.dashboard.utils.export:
+  -> dashboard.data.connection
+
+farfan.core.nlp_engine.nlp_engine_deployment.demo:
+  -> evidence_processor
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.advanced_usage:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.pipeline
+  -> processing.document_processor
+  -> semantic_reranking.context_expander
+  -> semantic_reranking.similarity_scorer
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.basic_usage:
+  -> nlp_engine.hybrid_retriever
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+  -> semantic_reranking.reranker
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.demo_classification:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.demo_mapping_usage:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.demo_usage:
+  -> causal_detection.pipeline_integration
+  -> farfan.core.causal_detection
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.pipeline_example:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.report_compiler_example:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+farfan.core.nlp_engine.nlp_engine_deployment.examples.usage_example:
+  -> farfan.schemas
+  -> farfan.schemas.vector_db_schema
+  -> models
+  -> models.evidence
+  -> models.metadata
+  -> models.normative_reference
+  -> models.scoring
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine.normalizer:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine.packager:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine.structure_parser:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine.table_extractor:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.ingestion_engine.validator:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.main:
+  -> config_consolidated.settings
+  -> ingestion_engine.gcp_io
+  -> ingestion_engine.metadata
+  -> ingestion_engine.models
+  -> ingestion_engine.normalizer
+  -> ingestion_engine.ocr
+  -> ingestion_engine.packager
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> ingestion_engine.table_extractor
+  -> ingestion_engine.validator
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine:
+  -> retrieval_engine
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.evaluation:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.evidence.evidence_generator:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.ingestion.pdf_processor:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.pipeline:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.processing.semantic_processor:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.processing.vector_search:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.report_compiler:
+  -> models.evidence
+  -> models.normative_reference
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.scoring:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.scoring.relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.scoring_engine:
+  -> retrieval_engine
+
+farfan.core.nlp_engine.nlp_engine_deployment.nlp_engine.utils:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.chunk_extractor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.document_processor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.embedding_generator:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.evidence_retriever:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.report_compiler:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.processing.scorer:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+farfan.core.nlp_engine.nlp_engine_deployment.retrieval_engine:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.retrieval_engine.hybrid_retriever:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.retrieval_engine.lexical_index:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.retrieval_engine.sync:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.retrieval_engine.vector_index:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.schemas.database_schema:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.schemas.relationships:
+  -> models
+
+farfan.core.nlp_engine.nlp_engine_deployment.src.classification.classifier:
+  -> models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.src.classification.repository:
+  -> models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.src.pdt_evaluation_system:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_basic_functionality:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_consolidation_analysis:
+  -> repository_consolidation
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_dashboard:
+  -> dashboard.app
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+  -> dashboard.utils.data_processing
+  -> dashboard.utils.export
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_document_store:
+  -> document_store
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_evidence_processor:
+  -> evidence_processor
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_import_export:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_system_analysis:
+  -> system_analysis
+
+farfan.core.nlp_engine.nlp_engine_deployment.test_traceability:
+  -> farfan.core.nlp_engine
+  -> nlp_engine.aggregation_engine
+  -> nlp_engine.document_processor
+  -> nlp_engine.retrieval_engine
+  -> nlp_engine.scoring_engine
+  -> nlp_engine.traceability
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.conftest:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.integration.test_module_interactions:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_concurrent_execution:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_database_persistence:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_high_volume_processing:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_memory_intensive_operations:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_parallel_processing:
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.stress.test_vector_search_performance:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_causal_analysis:
+  -> nlp_engine.causal_analysis
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_classification_system:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.classification.rules
+  -> src.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_index_manager:
+  -> farfan.core.nlp_engine
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_mapping_system:
+  -> src.catalog
+  -> src.mapping
+  -> src.validation
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_query_optimizer:
+  -> query_optimization
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_report_compiler:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.test_tracing_system:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.evidence.test_evidence_generator:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.ingestion.test_pdf_processor:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.models.test_document:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.models.test_evidence:
+  -> nlp_engine.models.evidence
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.processing.test_semantic_processor:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.processing.test_vector_search:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.scoring.test_relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.test_data_models:
+  -> nlp_engine.data_models
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.test_embeddings:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.test_processors:
+  -> nlp_engine.data_models
+  -> nlp_engine.processors
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.test_scoring:
+  -> nlp_engine.data_models
+  -> nlp_engine.scoring
+
+farfan.core.nlp_engine.nlp_engine_deployment.tests.unit.test_search:
+  -> nlp_engine.data_models
+  -> nlp_engine.search
+
+farfan.core.nlp_engine.nlp_engine_deployment.validate_installation:
+  -> farfan.core.nlp_engine
+  -> nlp_engine
+
+farfan.core.nlp_engine.nlp_engine_deployment.validate_system:
+  -> farfan.microservices.tracing
+
+farfan.core.nlp_engine.nlp_engine_deployment.validation_script:
+  -> src.core.question_decalogo_mapper
+
+farfan.core.nlp_engine.pipeline:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+  -> nlp_engine.scoring.relevance_scorer
+
+farfan.core.nlp_engine.predictive_engine:
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+
+farfan.core.nlp_engine.processing.semantic_processor:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.processing.vector_search:
+  -> nlp_engine.models.document
+
+farfan.core.nlp_engine.report_compiler:
+  -> models.evidence
+  -> models.normative_reference
+
+farfan.core.nlp_engine.scoring:
+  -> ingestion_engine.exception_telemetry
+  -> models
+
+farfan.core.nlp_engine.scoring.relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+farfan.core.nlp_engine.scoring_engine:
+  -> retrieval_engine
+
+farfan.core.nlp_engine.utils:
+  -> models
+
+farfan.core.retrieval_engine:
+  -> models
+
+farfan.core.retrieval_engine.embedding_builder:
+  -> ingestion_engine.exception_telemetry
+
+farfan.core.retrieval_engine.gcp_io:
+  -> ingestion_engine.exception_telemetry
+
+farfan.core.retrieval_engine.hybrid_retriever:
+  -> models
+
+farfan.core.retrieval_engine.lexical_index:
+  -> models
+
+farfan.core.retrieval_engine.sync:
+  -> models
+
+farfan.core.retrieval_engine.vector_index:
+  -> models
+
+farfan.microservices.framework:
+  -> tracing
+
+farfan.microservices.orchestration.core_orchestrator:
+  -> models
+
+farfan.microservices.orchestration.event_bus:
+  -> models
+
+farfan.microservices.orchestration.integration_adapter:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> models
+
+farfan.microservices.orchestration.step_handlers:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+  -> ingestion_engine.packager
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> nlp_engine.scoring
+
+farfan.microservices.orchestration.workflow_definitions:
+  -> models
+
+farfan.microservices.orchestration.workflow_engine:
+  -> models
+
+farfan.schemas.database_schema:
+  -> models
+
+farfan.schemas.relationships:
+  -> models
+
+ingestion_engine.adaptive_scoring_engine:
+  -> models
+
+ingestion_engine.analytics_enhancement:
+  -> models
+
+ingestion_engine.evaluation_driven_processor:
+  -> models
+
+ingestion_engine.feature_extractor:
+  -> models.predictive_features
+  -> nlp_engine.text_analyzer
+
+ingestion_engine.intelligent_recommendation_engine:
+  -> farfan.schemas.api_models
+  -> models
+
+ingestion_engine.models:
+  -> models.base
+
+ingestion_engine.normalizer:
+  -> models
+
+ingestion_engine.normative_validator:
+  -> models
+
+ingestion_engine.ocr:
+  -> config_consolidated.settings
+
+ingestion_engine.packager:
+  -> models
+
+ingestion_engine.structure_parser:
+  -> models
+
+ingestion_engine.table_extractor:
+  -> models
+
+ingestion_engine.validator:
+  -> models
+
+main:
+  -> adaptive_feedback_integration
+  -> auth.providers
+  -> config_consolidated.settings
+  -> farfan.core.auth
+  -> farfan.microservices.tracing
+  -> farfan.schemas.api_models
+  -> ingestion_engine.evaluation_driven_processor
+  -> ingestion_engine.gcp_io
+  -> ingestion_engine.metadata
+  -> ingestion_engine.models
+  -> ingestion_engine.normalizer
+  -> ingestion_engine.ocr
+  -> ingestion_engine.packager
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> ingestion_engine.table_extractor
+  -> ingestion_engine.validator
+
+main_new:
+  -> config_consolidated.settings
+  -> farfan.core.auth
+  -> farfan.core.auth.providers
+  -> farfan.core.ingestion_engine.evaluation_driven_processor
+  -> farfan.core.ingestion_engine.gcp_io
+  -> farfan.core.ingestion_engine.metadata
+  -> farfan.core.ingestion_engine.models
+  -> farfan.core.ingestion_engine.normalizer
+  -> farfan.core.ingestion_engine.ocr
+  -> farfan.core.ingestion_engine.packager
+  -> farfan.core.ingestion_engine.pdf_reader
+  -> farfan.core.ingestion_engine.structure_parser
+  -> farfan.core.ingestion_engine.table_extractor
+  -> farfan.core.ingestion_engine.validator
+  -> farfan.microservices.tracing
+  -> farfan.schemas.api_models
+
+main_orchestrated:
+  -> config_consolidated.settings
+  -> farfan.core.auth
+  -> farfan.microservices.orchestration
+  -> farfan.schemas.api_models
+  -> orchestration.adaptive_analyzer
+  -> orchestration.backpressure_manager
+  -> orchestration.circuit_breaker
+  -> orchestration.compensation_engine
+  -> orchestration.contract_validator
+  -> orchestration.dependency_manager
+  -> orchestration.event_choreography
+  -> orchestration.strangler_facade
+  -> orchestration.telemetry_collector
+  -> orchestration.workflow_orchestrator
+
+microservices_framework:
+  -> tracing
+
+nlp_engine:
+  -> retrieval_engine
+
+nlp_engine.causal_analysis:
+  -> ingestion_engine.exception_telemetry
+
+nlp_engine.evaluation:
+  -> models
+
+nlp_engine.evidence.evidence_generator:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.ingestion.pdf_processor:
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.config:
+  -> config_consolidated.settings
+
+nlp_engine.nlp_engine_deployment.consolidation_demo:
+  -> repository_consolidation
+
+nlp_engine.nlp_engine_deployment.dashboard.app:
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+
+nlp_engine.nlp_engine_deployment.dashboard.data.connection:
+  -> config_consolidated.settings
+
+nlp_engine.nlp_engine_deployment.dashboard.layouts.detailed_analysis:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+nlp_engine.nlp_engine_deployment.dashboard.layouts.evidence_explorer:
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.data.connection
+
+nlp_engine.nlp_engine_deployment.dashboard.layouts.overview:
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+
+nlp_engine.nlp_engine_deployment.dashboard.utils.export:
+  -> dashboard.data.connection
+
+nlp_engine.nlp_engine_deployment.demo:
+  -> evidence_processor
+
+nlp_engine.nlp_engine_deployment.examples.advanced_usage:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.pipeline
+  -> processing.document_processor
+  -> semantic_reranking.context_expander
+  -> semantic_reranking.similarity_scorer
+
+nlp_engine.nlp_engine_deployment.examples.basic_usage:
+  -> nlp_engine.hybrid_retriever
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+  -> semantic_reranking.reranker
+
+nlp_engine.nlp_engine_deployment.examples.demo_classification:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.models.evidence
+
+nlp_engine.nlp_engine_deployment.examples.demo_mapping_usage:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+nlp_engine.nlp_engine_deployment.examples.demo_usage:
+  -> causal_detection.pipeline_integration
+  -> farfan.core.causal_detection
+
+nlp_engine.nlp_engine_deployment.examples.pipeline_example:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+nlp_engine.nlp_engine_deployment.examples.report_compiler_example:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+nlp_engine.nlp_engine_deployment.examples.usage_example:
+  -> farfan.schemas
+  -> farfan.schemas.vector_db_schema
+  -> models
+  -> models.evidence
+  -> models.metadata
+  -> models.normative_reference
+  -> models.scoring
+
+nlp_engine.nlp_engine_deployment.ingestion_engine:
+  -> models
+
+nlp_engine.nlp_engine_deployment.ingestion_engine.normalizer:
+  -> models
+
+nlp_engine.nlp_engine_deployment.ingestion_engine.packager:
+  -> models
+
+nlp_engine.nlp_engine_deployment.ingestion_engine.structure_parser:
+  -> models
+
+nlp_engine.nlp_engine_deployment.ingestion_engine.table_extractor:
+  -> models
+
+nlp_engine.nlp_engine_deployment.ingestion_engine.validator:
+  -> models
+
+nlp_engine.nlp_engine_deployment.main:
+  -> config_consolidated.settings
+  -> ingestion_engine.gcp_io
+  -> ingestion_engine.metadata
+  -> ingestion_engine.models
+  -> ingestion_engine.normalizer
+  -> ingestion_engine.ocr
+  -> ingestion_engine.packager
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> ingestion_engine.table_extractor
+  -> ingestion_engine.validator
+
+nlp_engine.nlp_engine_deployment.nlp_engine:
+  -> retrieval_engine
+
+nlp_engine.nlp_engine_deployment.nlp_engine.evaluation:
+  -> models
+
+nlp_engine.nlp_engine_deployment.nlp_engine.evidence.evidence_generator:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.nlp_engine_deployment.nlp_engine.ingestion.pdf_processor:
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.nlp_engine.pipeline:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.nlp_engine_deployment.nlp_engine.processing.semantic_processor:
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.nlp_engine.processing.vector_search:
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.nlp_engine.report_compiler:
+  -> models.evidence
+  -> models.normative_reference
+
+nlp_engine.nlp_engine_deployment.nlp_engine.scoring:
+  -> models
+
+nlp_engine.nlp_engine_deployment.nlp_engine.scoring.relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+nlp_engine.nlp_engine_deployment.nlp_engine.scoring_engine:
+  -> retrieval_engine
+
+nlp_engine.nlp_engine_deployment.nlp_engine.utils:
+  -> models
+
+nlp_engine.nlp_engine_deployment.processing.chunk_extractor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.processing.document_processor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.processing.embedding_generator:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.processing.evidence_retriever:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.processing.report_compiler:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.processing.scorer:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+nlp_engine.nlp_engine_deployment.retrieval_engine:
+  -> models
+
+nlp_engine.nlp_engine_deployment.retrieval_engine.hybrid_retriever:
+  -> models
+
+nlp_engine.nlp_engine_deployment.retrieval_engine.lexical_index:
+  -> models
+
+nlp_engine.nlp_engine_deployment.retrieval_engine.sync:
+  -> models
+
+nlp_engine.nlp_engine_deployment.retrieval_engine.vector_index:
+  -> models
+
+nlp_engine.nlp_engine_deployment.schemas.database_schema:
+  -> models
+
+nlp_engine.nlp_engine_deployment.schemas.relationships:
+  -> models
+
+nlp_engine.nlp_engine_deployment.src.classification.classifier:
+  -> models.evidence
+
+nlp_engine.nlp_engine_deployment.src.classification.repository:
+  -> models.evidence
+
+nlp_engine.nlp_engine_deployment.src.pdt_evaluation_system:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.nlp_engine_deployment.test_basic_functionality:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+nlp_engine.nlp_engine_deployment.test_consolidation_analysis:
+  -> repository_consolidation
+
+nlp_engine.nlp_engine_deployment.test_dashboard:
+  -> dashboard.app
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+  -> dashboard.utils.data_processing
+  -> dashboard.utils.export
+
+nlp_engine.nlp_engine_deployment.test_document_store:
+  -> document_store
+
+nlp_engine.nlp_engine_deployment.test_evidence_processor:
+  -> evidence_processor
+
+nlp_engine.nlp_engine_deployment.test_import_export:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+
+nlp_engine.nlp_engine_deployment.test_system_analysis:
+  -> system_analysis
+
+nlp_engine.nlp_engine_deployment.test_traceability:
+  -> farfan.core.nlp_engine
+  -> nlp_engine.aggregation_engine
+  -> nlp_engine.document_processor
+  -> nlp_engine.retrieval_engine
+  -> nlp_engine.scoring_engine
+  -> nlp_engine.traceability
+
+nlp_engine.nlp_engine_deployment.tests.conftest:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+
+nlp_engine.nlp_engine_deployment.tests.integration.test_module_interactions:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_concurrent_execution:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_database_persistence:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_high_volume_processing:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_memory_intensive_operations:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_parallel_processing:
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+
+nlp_engine.nlp_engine_deployment.tests.stress.test_vector_search_performance:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+nlp_engine.nlp_engine_deployment.tests.test_causal_analysis:
+  -> nlp_engine.causal_analysis
+
+nlp_engine.nlp_engine_deployment.tests.test_classification_system:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.classification.rules
+  -> src.models.evidence
+
+nlp_engine.nlp_engine_deployment.tests.test_index_manager:
+  -> farfan.core.nlp_engine
+
+nlp_engine.nlp_engine_deployment.tests.test_mapping_system:
+  -> src.catalog
+  -> src.mapping
+  -> src.validation
+
+nlp_engine.nlp_engine_deployment.tests.test_query_optimizer:
+  -> query_optimization
+
+nlp_engine.nlp_engine_deployment.tests.test_report_compiler:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+nlp_engine.nlp_engine_deployment.tests.test_tracing_system:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+nlp_engine.nlp_engine_deployment.tests.unit.evidence.test_evidence_generator:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+nlp_engine.nlp_engine_deployment.tests.unit.ingestion.test_pdf_processor:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.tests.unit.models.test_document:
+  -> nlp_engine.models.document
+
+nlp_engine.nlp_engine_deployment.tests.unit.models.test_evidence:
+  -> nlp_engine.models.evidence
+
+nlp_engine.nlp_engine_deployment.tests.unit.processing.test_semantic_processor:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+
+nlp_engine.nlp_engine_deployment.tests.unit.processing.test_vector_search:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+nlp_engine.nlp_engine_deployment.tests.unit.scoring.test_relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.nlp_engine_deployment.tests.unit.test_data_models:
+  -> nlp_engine.data_models
+
+nlp_engine.nlp_engine_deployment.tests.unit.test_embeddings:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+
+nlp_engine.nlp_engine_deployment.tests.unit.test_processors:
+  -> nlp_engine.data_models
+  -> nlp_engine.processors
+
+nlp_engine.nlp_engine_deployment.tests.unit.test_scoring:
+  -> nlp_engine.data_models
+  -> nlp_engine.scoring
+
+nlp_engine.nlp_engine_deployment.tests.unit.test_search:
+  -> nlp_engine.data_models
+  -> nlp_engine.search
+
+nlp_engine.nlp_engine_deployment.validate_installation:
+  -> farfan.core.nlp_engine
+  -> nlp_engine
+
+nlp_engine.nlp_engine_deployment.validate_system:
+  -> farfan.microservices.tracing
+
+nlp_engine.nlp_engine_deployment.validation_script:
+  -> src.core.question_decalogo_mapper
+
+nlp_engine.pipeline:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.processing.vector_search
+  -> nlp_engine.scoring.relevance_scorer
+
+nlp_engine.predictive_engine:
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+
+nlp_engine.processing.semantic_processor:
+  -> nlp_engine.models.document
+
+nlp_engine.processing.vector_search:
+  -> nlp_engine.models.document
+
+nlp_engine.report_compiler:
+  -> models.evidence
+  -> models.normative_reference
+
+nlp_engine.scoring:
+  -> ingestion_engine.exception_telemetry
+  -> models
+
+nlp_engine.scoring.relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+nlp_engine.scoring_engine:
+  -> retrieval_engine
+
+nlp_engine.utils:
+  -> models
+
+orchestration.core_orchestrator:
+  -> models
+
+orchestration.event_bus:
+  -> models
+
+orchestration.integration_adapter:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> models
+
+orchestration.step_handlers:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+  -> ingestion_engine.packager
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> nlp_engine.scoring
+
+orchestration.workflow_definitions:
+  -> models
+
+orchestration.workflow_engine:
+  -> models
+
+orchestration_demo:
+  -> farfan.microservices.orchestration
+  -> orchestration.integration_adapter
+  -> orchestration.models
+
+pdt_client:
+  -> auth
+
+pdt_client.client:
+  -> auth
+  -> farfan.schemas.api_models
+
+processing.chunk_extractor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+processing.conjunctive_model:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+processing.document_processor:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+processing.embedding_generator:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+processing.evidence_retriever:
+  -> farfan.microservices.tracing
+  -> tracing.decorators
+
+processing.report_compiler:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+processing.scorer:
+  -> farfan.microservices.tracing
+  -> ingestion_engine.exception_telemetry
+  -> tracing.decorators
+
+query_optimization.synonym_expander:
+  -> ingestion_engine.exception_telemetry
+
+retrieval_engine:
+  -> models
+
+retrieval_engine.embedding_builder:
+  -> ingestion_engine.exception_telemetry
+
+retrieval_engine.gcp_io:
+  -> ingestion_engine.exception_telemetry
+
+retrieval_engine.hybrid_retriever:
+  -> models
+
+retrieval_engine.lexical_index:
+  -> models
+
+retrieval_engine.sync:
+  -> models
+
+retrieval_engine.vector_index:
+  -> models
+
+schemas.database_schema:
+  -> models
+
+schemas.relationships:
+  -> models
+
+src.adaptive_scoring_system:
+  -> ingestion_engine.feature_extractor
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+  -> nlp_engine.predictive_engine
+  -> src.pdt_evaluation_system
+
+src.classification.classifier:
+  -> models.evidence
+
+src.classification.repository:
+  -> models.evidence
+
+src.evaluation_driven_architecture:
+  -> nlp_engine.evaluation
+  -> nlp_engine.models
+
+src.pdt_evaluation_system:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.processing.semantic_processor
+  -> nlp_engine.scoring.relevance_scorer
+
+test_adaptive_feedback_system:
+  -> adaptive_feedback_integration
+  -> adaptive_feedback_system
+  -> adaptive_feedback_system.decision_engine
+  -> adaptive_feedback_system.feedback_loop
+
+test_adaptive_scoring_integration:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.evaluation_driven_processor
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+
+test_basic:
+  -> nlp_engine.evaluation
+  -> nlp_engine.models
+
+test_basic_conjunctive:
+  -> farfan.adapters.processing
+
+test_basic_functionality:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+test_config:
+  -> config_consolidated
+  -> config_consolidated.settings
+
+test_conjunctive_integration:
+  -> examples.pipeline_example
+  -> farfan.adapters.processing
+
+test_consolidation_analysis:
+  -> repository_consolidation
+
+test_dashboard:
+  -> dashboard.app
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+  -> dashboard.utils.data_processing
+  -> dashboard.utils.export
+
+test_document_store:
+  -> document_store
+  -> ingestion_engine.exception_telemetry
+
+test_evidence_processor:
+  -> evidence_processor
+
+test_import_export:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+
+test_orchestration:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> orchestration.core_orchestrator
+  -> orchestration.event_bus
+  -> orchestration.models
+  -> orchestration.workflow_definitions
+  -> orchestration.workflow_engine
+
+test_pydantic_models:
+  -> farfan.schemas.api_models
+  -> ingestion_engine.models
+
+test_refactored_causal_graph:
+  -> causal_detection.causal_graph
+
+test_reorganized_structure:
+  -> config_consolidated
+  -> farfan
+  -> farfan.adapters
+  -> farfan.core
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.predictive_system
+  -> farfan.core.validation
+  -> farfan.microservices
+  -> farfan.schemas
+  -> farfan.utils
+
+test_simple_config:
+  -> config.settings
+
+test_system_analysis:
+  -> system_analysis
+
+test_traceability:
+  -> farfan.core.nlp_engine
+  -> nlp_engine.aggregation_engine
+  -> nlp_engine.document_processor
+  -> nlp_engine.retrieval_engine
+  -> nlp_engine.scoring_engine
+  -> nlp_engine.traceability
+
+test_yaml_integration:
+  -> farfan.adapters.processing
+
+tests.client.test_client_basic:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+tests.integration.test_module_interactions:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests.performance.conftest:
+  -> tests.performance.monitoring
+
+tests.performance.load_tests:
+  -> tests.performance.monitoring
+
+tests.performance.test_api_endpoints:
+  -> main
+  -> tests.performance.monitoring
+
+tests.performance.test_ocr_operations:
+  -> ingestion_engine.ocr
+  -> tests.performance.monitoring
+
+tests.performance.test_pdf_pipeline:
+  -> ingestion_engine.ocr
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> ingestion_engine.table_extractor
+  -> tests.performance.monitoring
+
+tests.stress.test_concurrent_execution:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests.stress.test_database_persistence:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+tests.stress.test_high_volume_processing:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests.stress.test_memory_intensive_operations:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests.stress.test_parallel_processing:
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+
+tests.stress.test_vector_search_performance:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+tests.test_adaptive_scoring:
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+  -> src.adaptive_scoring_system
+
+tests.test_auth:
+  -> auth.middleware
+  -> auth.models
+  -> auth.providers
+  -> auth.utils
+  -> main
+
+tests.test_causal_analysis:
+  -> nlp_engine.causal_analysis
+
+tests.test_choreography_system:
+  -> ingestion_engine.choreography_engine
+  -> ingestion_engine.choreography_handlers
+  -> ingestion_engine.choreography_main
+  -> ingestion_engine.event_schemas
+
+tests.test_classification_system:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.classification.rules
+  -> src.models.evidence
+
+tests.test_contracts:
+  -> farfan.schemas.api_models
+  -> farfan.schemas.contract_models
+  -> farfan.schemas.event_schemas
+  -> farfan.schemas.version_metadata
+  -> tracing.metrics
+
+tests.test_index_manager:
+  -> farfan.core.nlp_engine
+
+tests.test_intelligent_ocr:
+  -> config_consolidated.settings
+  -> ingestion_engine.ocr
+
+tests.test_mapping_system:
+  -> src.catalog
+  -> src.mapping
+  -> src.validation
+
+tests.test_quality_gates:
+  -> farfan.schemas.contract_models
+  -> farfan.schemas.version_metadata
+  -> tracing.metrics
+
+tests.test_query_optimizer:
+  -> ingestion_engine.exception_telemetry
+  -> query_optimization
+
+tests.test_report_compiler:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+tests.test_table_extraction_fallback:
+  -> ingestion_engine.models
+  -> ingestion_engine.table_extractor
+
+tests.test_tracing:
+  -> tracing.correlation
+  -> tracing.instrumentation
+  -> tracing.metrics
+  -> tracing.middleware
+
+tests.test_tracing_system:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+tests.unit.evidence.test_evidence_generator:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+tests.unit.ingestion.test_pdf_processor:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+
+tests.unit.models.test_document:
+  -> nlp_engine.models.document
+
+tests.unit.models.test_evidence:
+  -> nlp_engine.models.evidence
+
+tests.unit.processing.test_semantic_processor:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+
+tests.unit.processing.test_vector_search:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+tests.unit.scoring.test_relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+tests.unit.test_data_models:
+  -> nlp_engine.data_models
+
+tests.unit.test_embeddings:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+
+tests.unit.test_processors:
+  -> nlp_engine.data_models
+  -> nlp_engine.processors
+
+tests.unit.test_scoring:
+  -> nlp_engine.data_models
+  -> nlp_engine.scoring
+
+tests.unit.test_search:
+  -> nlp_engine.data_models
+  -> nlp_engine.search
+
+tests_consolidated.conftest:
+  -> farfan.core
+  -> farfan.core.mapping
+  -> farfan.core.validation
+  -> farfan.schemas
+
+tests_consolidated.load_tests:
+  -> tests.performance.monitoring
+
+tests_consolidated.test_adaptive_feedback_system:
+  -> adaptive_feedback_integration
+  -> adaptive_feedback_system
+  -> adaptive_feedback_system.decision_engine
+  -> adaptive_feedback_system.feedback_loop
+
+tests_consolidated.test_adaptive_scoring:
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+  -> src.adaptive_scoring_system
+
+tests_consolidated.test_adaptive_scoring_integration:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.evaluation_driven_processor
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+
+tests_consolidated.test_api_endpoints:
+  -> main
+  -> tests.performance.monitoring
+
+tests_consolidated.test_auth:
+  -> auth.middleware
+  -> auth.models
+  -> auth.providers
+  -> auth.utils
+  -> main
+
+tests_consolidated.test_basic_conjunctive:
+  -> farfan.adapters.processing
+
+tests_consolidated.test_basic_functionality:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+  -> farfan.core.validation
+
+tests_consolidated.test_basic_imports:
+  -> config_consolidated.settings
+  -> ingestion_engine.ocr
+
+tests_consolidated.test_causal_analysis:
+  -> nlp_engine.causal_analysis
+
+tests_consolidated.test_choreography_system:
+  -> ingestion_engine.choreography_engine
+  -> ingestion_engine.choreography_handlers
+  -> ingestion_engine.choreography_main
+  -> ingestion_engine.event_schemas
+
+tests_consolidated.test_classification_system:
+  -> src.classification.classifier
+  -> src.classification.repository
+  -> src.classification.rules
+  -> src.models.evidence
+
+tests_consolidated.test_client_basic:
+  -> farfan.schemas.api_models
+  -> pdt_client
+  -> pdt_client.exceptions
+
+tests_consolidated.test_concurrent_execution:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests_consolidated.test_conjunctive_integration:
+  -> examples.pipeline_example
+  -> farfan.adapters.processing
+
+tests_consolidated.test_consolidation_analysis:
+  -> repository_consolidation
+
+tests_consolidated.test_core_metadata:
+  -> config.downloads
+
+tests_consolidated.test_dashboard:
+  -> dashboard.app
+  -> dashboard.components.evidence_viz
+  -> dashboard.components.filters
+  -> dashboard.components.score_display
+  -> dashboard.data.connection
+  -> dashboard.layouts.detailed_analysis
+  -> dashboard.layouts.evidence_explorer
+  -> dashboard.layouts.overview
+  -> dashboard.utils.data_processing
+  -> dashboard.utils.export
+
+tests_consolidated.test_data_models:
+  -> nlp_engine.data_models
+
+tests_consolidated.test_database_persistence:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+tests_consolidated.test_ddl:
+  -> config
+
+tests_consolidated.test_document_store:
+  -> document_store
+
+tests_consolidated.test_embeddings:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+
+tests_consolidated.test_evidence:
+  -> nlp_engine.models.evidence
+
+tests_consolidated.test_evidence_generator:
+  -> nlp_engine.evidence.evidence_generator
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+
+tests_consolidated.test_evidence_processor:
+  -> evidence_processor
+
+tests_consolidated.test_high_volume_processing:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests_consolidated.test_import_export:
+  -> farfan.core.catalog
+  -> farfan.core.mapping
+
+tests_consolidated.test_index_manager:
+  -> farfan.core.nlp_engine
+
+tests_consolidated.test_intelligent_ocr:
+  -> config_consolidated.settings
+  -> ingestion_engine.ocr
+
+tests_consolidated.test_mapping_system:
+  -> src.catalog
+  -> src.mapping
+  -> src.validation
+
+tests_consolidated.test_memory_intensive_operations:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests_consolidated.test_module_interactions:
+  -> nlp_engine.data_models
+  -> nlp_engine.embeddings
+  -> nlp_engine.processors
+  -> nlp_engine.scoring
+  -> nlp_engine.search
+
+tests_consolidated.test_ocr_operations:
+  -> ingestion_engine.ocr
+  -> tests.performance.monitoring
+
+tests_consolidated.test_orchestration:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> orchestration.core_orchestrator
+  -> orchestration.event_bus
+  -> orchestration.models
+  -> orchestration.workflow_definitions
+  -> orchestration.workflow_engine
+
+tests_consolidated.test_parallel_processing:
+  -> nlp_engine.pipeline
+  -> nlp_engine.processing.semantic_processor
+
+tests_consolidated.test_pdf_pipeline:
+  -> ingestion_engine.ocr
+  -> ingestion_engine.pdf_reader
+  -> ingestion_engine.structure_parser
+  -> ingestion_engine.table_extractor
+  -> tests.performance.monitoring
+
+tests_consolidated.test_pdf_processor:
+  -> nlp_engine.ingestion.pdf_processor
+  -> nlp_engine.models.document
+
+tests_consolidated.test_processors:
+  -> nlp_engine.data_models
+  -> nlp_engine.processors
+
+tests_consolidated.test_pydantic_models:
+  -> farfan.schemas.api_models
+  -> ingestion_engine.models
+
+tests_consolidated.test_quality_gates:
+  -> farfan.schemas.contract_models
+  -> farfan.schemas.version_metadata
+  -> tracing.metrics
+
+tests_consolidated.test_query_optimizer:
+  -> query_optimization
+
+tests_consolidated.test_refactored_causal_graph:
+  -> causal_detection.causal_graph
+
+tests_consolidated.test_relevance_scorer:
+  -> nlp_engine.models.document
+  -> nlp_engine.models.evidence
+  -> nlp_engine.scoring.relevance_scorer
+
+tests_consolidated.test_report_compiler:
+  -> models.normative_reference
+  -> nlp_engine.data_models
+  -> nlp_engine.models.evidence
+  -> nlp_engine.report_compiler
+
+tests_consolidated.test_results:
+  -> config
+
+tests_consolidated.test_scoring:
+  -> nlp_engine.data_models
+  -> nlp_engine.scoring
+
+tests_consolidated.test_semantic_processor:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.semantic_processor
+
+tests_consolidated.test_sequence:
+  -> config
+
+tests_consolidated.test_simple_config:
+  -> config.settings
+
+tests_consolidated.test_simple_import:
+  -> config_consolidated.settings
+
+tests_consolidated.test_system_analysis:
+  -> system_analysis
+
+tests_consolidated.test_table_extraction_fallback:
+  -> ingestion_engine.models
+  -> ingestion_engine.table_extractor
+
+tests_consolidated.test_traceability:
+  -> farfan.core.nlp_engine
+  -> nlp_engine.aggregation_engine
+  -> nlp_engine.document_processor
+  -> nlp_engine.retrieval_engine
+  -> nlp_engine.scoring_engine
+  -> nlp_engine.traceability
+
+tests_consolidated.test_tracing:
+  -> tracing.correlation
+  -> tracing.instrumentation
+  -> tracing.metrics
+  -> tracing.middleware
+
+tests_consolidated.test_tracing_system:
+  -> farfan.adapters.processing
+  -> farfan.microservices.tracing
+
+tests_consolidated.test_vector_search:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+tests_consolidated.test_vector_search_performance:
+  -> nlp_engine.models.document
+  -> nlp_engine.processing.vector_search
+
+tests_consolidated.test_yaml_integration:
+  -> farfan.adapters.processing
+
+validate_adaptive_system:
+  -> ingestion_engine.adaptive_scoring_engine
+  -> ingestion_engine.evaluation_driven_processor
+  -> ingestion_engine.intelligent_recommendation_engine
+  -> ingestion_engine.models
+
+validate_conjunctive_integration:
+  -> farfan.adapters.processing
+
+validate_installation:
+  -> farfan.core.nlp_engine
+  -> nlp_engine
+
+validate_predictive_system:
+  -> ingestion_engine.feature_extractor
+  -> models.advanced_scoring
+  -> models.predictive_features
+  -> models.scoring
+
+validate_system:
+  -> farfan.microservices.tracing
+
+validation_script:
+  -> src.core.question_decalogo_mapper
+

@@ -1,0 +1,234 @@
+version: '3.8'
+
+services:
+  # Core document processing services
+  pdt-processing-service:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - SERVICE_NAME=pdt-processing-service
+      - PYTHONPATH=/app
+      - OTEL_SERVICE_NAME=pdt-processing-service
+      - OTEL_EXPORTER_JAEGER_ENDPOINT=http://jaeger:14268/api/traces
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    depends_on:
+      - redis
+      - postgres
+      - kafka
+      - jaeger
+    networks:
+      - orchestration-network
+
+  # Apache Airflow components
+  airflow-webserver:
+    image: apache/airflow:2.8.1
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=CeleryExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__RESULT_BACKEND=db+postgresql://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__BROKER_URL=redis://:@redis:6379/0
+      - AIRFLOW_CONN_POSTGRES_DEFAULT=postgres://airflow:airflow@postgres:5432/airflow
+      - AIRFLOW_CONN_KUBERNETES_DEFAULT=kubernetes://?__extra__={"in_cluster":false,"kube_config_path":"/opt/airflow/config/kubeconfig"}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./orchestration:/opt/airflow/dags/orchestration
+      - ./requirements.txt:/requirements.txt
+      - ~/.kube/config:/opt/airflow/config/kubeconfig:ro
+    depends_on:
+      - postgres
+      - redis
+    command: webserver
+    networks:
+      - orchestration-network
+
+  airflow-scheduler:
+    image: apache/airflow:2.8.1
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=CeleryExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__RESULT_BACKEND=db+postgresql://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__BROKER_URL=redis://:@redis:6379/0
+    volumes:
+      - ./orchestration:/opt/airflow/dags/orchestration
+      - ./requirements.txt:/requirements.txt
+      - ~/.kube/config:/opt/airflow/config/kubeconfig:ro
+    depends_on:
+      - postgres
+      - redis
+    command: scheduler
+    networks:
+      - orchestration-network
+
+  airflow-worker:
+    image: apache/airflow:2.8.1
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=CeleryExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__RESULT_BACKEND=db+postgresql://airflow:airflow@postgres/airflow
+      - AIRFLOW__CELERY__BROKER_URL=redis://:@redis:6379/0
+    volumes:
+      - ./orchestration:/opt/airflow/dags/orchestration
+      - ./requirements.txt:/requirements.txt
+    depends_on:
+      - postgres
+      - redis
+    command: celery worker
+    networks:
+      - orchestration-network
+
+  # Service discovery with etcd
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.0
+    environment:
+      - ETCD_NAME=etcd0
+      - ETCD_INITIAL_ADVERTISE_PEER_URLS=http://etcd:2380
+      - ETCD_LISTEN_PEER_URLS=http://0.0.0.0:2380
+      - ETCD_LISTEN_CLIENT_URLS=http://0.0.0.0:2379
+      - ETCD_ADVERTISE_CLIENT_URLS=http://etcd:2379
+      - ETCD_INITIAL_CLUSTER=etcd0=http://etcd:2380
+      - ETCD_INITIAL_CLUSTER_STATE=new
+      - ETCD_INITIAL_CLUSTER_TOKEN=etcd-cluster
+    ports:
+      - "2379:2379"
+    networks:
+      - orchestration-network
+
+  # Alternative service discovery with Consul
+  consul:
+    image: consul:1.16
+    environment:
+      - CONSUL_BIND_INTERFACE=eth0
+    ports:
+      - "8500:8500"
+    command: consul agent -dev -server -ui -client=0.0.0.0 -bootstrap-expect=1
+    networks:
+      - orchestration-network
+
+  # Apache Kafka for event streaming
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - orchestration-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: true
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    networks:
+      - orchestration-network
+
+  # Redis for caching and message queues
+  redis:
+    image: redis:7.2-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - orchestration-network
+
+  # PostgreSQL for metadata storage
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_MULTIPLE_DATABASES: airflow,process_inventory
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - orchestration-network
+
+  # Monitoring and observability stack
+  prometheus:
+    image: prom/prometheus:v2.45.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml
+      - ./monitoring/choreography_rules.yml:/etc/prometheus/choreography_rules.yml
+    networks:
+      - orchestration-network
+
+  grafana:
+    image: grafana/grafana:10.0.0
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - orchestration-network
+
+  # Jaeger for distributed tracing
+  jaeger:
+    image: jaegertracing/all-in-one:1.47.0
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+      - "14268:14268"
+      - "4317:4317"  # OTLP gRPC
+      - "4318:4318"  # OTLP HTTP
+    networks:
+      - orchestration-network
+
+  # OpenTelemetry Collector
+  otel-collector:
+    image: otel/opentelemetry-collector:0.82.0
+    command: ["--config=/etc/otel-collector-config.yml"]
+    volumes:
+      - ./monitoring/otel-collector-config.yml:/etc/otel-collector-config.yml
+    ports:
+      - "8889:8889"  # Prometheus metrics
+    depends_on:
+      - jaeger
+      - prometheus
+    networks:
+      - orchestration-network
+
+  # Process inventory manager service
+  process-inventory:
+    build: .
+    environment:
+      - SERVICE_NAME=process-inventory
+      - STORAGE_BACKEND=etcd
+      - ETCD_HOST=etcd
+      - GIT_REPO_PATH=/app
+    ports:
+      - "8002:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - etcd
+      - postgres
+    networks:
+      - orchestration-network
+
+volumes:
+  postgres_data:
+  grafana_data:
+
+networks:
+  orchestration-network:
+    driver: bridge

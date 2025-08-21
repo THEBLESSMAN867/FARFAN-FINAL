@@ -1,0 +1,96 @@
+{
+  "analysis_timestamp": "2025-08-14T10:28:51.555567",
+  "source_repositories": [
+    "Media.localized_VB7da88OjbwtHGoINQxet"
+  ],
+  "total_files_analyzed": 175,
+  "conflicts": [],
+  "duplicates": [],
+  "version_discrepancies": [
+    {
+      "repository": "Media.localized_VB7da88OjbwtHGoINQxet",
+      "python_requirements": [
+        "pandas>=1.5.0",
+        "pytest>=7.0.0",
+        "dataclasses",
+        "typing_extensions>=4.0.0"
+      ],
+      "package_json": {
+        "name": "evidence-dashboard",
+        "version": "1.0.0",
+        "private": true,
+        "dependencies": {
+          "@testing-library/jest-dom": "^5.16.4",
+          "@testing-library/react": "^13.3.0",
+          "@testing-library/user-event": "^13.5.0",
+          "react": "^18.2.0",
+          "react-dom": "^18.2.0",
+          "react-scripts": "5.0.1",
+          "lucide-react": "^0.263.1",
+          "web-vitals": "^2.1.4"
+        },
+        "scripts": {
+          "start": "react-scripts start",
+          "build": "react-scripts build",
+          "test": "react-scripts test",
+          "eject": "react-scripts eject",
+          "lint": "eslint src --ext .js,.jsx,.ts,.tsx"
+        },
+        "eslintConfig": {
+          "extends": [
+            "react-app",
+            "react-app/jest"
+          ]
+        },
+        "browserslist": {
+          "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+          ],
+          "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+          ]
+        },
+        "devDependencies": {
+          "eslint": "^8.23.0"
+        }
+      },
+      "setup_py": {
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "merge_strategy": {
+    "conflict_resolution": {
+      "content_conflicts": "use_most_recent",
+      "dependency_conflicts": "merge_all_unique",
+      "config_conflicts": "manual_review"
+    },
+    "file_prioritization": {
+      "src_files": "preserve_all_unique",
+      "tests": "merge_all",
+      "docs": "use_most_comprehensive",
+      "config": "manual_review"
+    },
+    "functionality_deduplication": {
+      "strategy": "prefer_src_directory",
+      "fallback": "most_recent"
+    }
+  },
+  "migration_plan": [
+    "1. Create new consolidated repository: 'Final-Completed Migration FARFAN'",
+    "2. Initialize Git with proper history preservation hooks",
+    "3. Merge core functionality from src/ directories (priority order)",
+    "4. Consolidate test suites from all repositories",
+    "5. Merge documentation with conflict resolution",
+    "6. Resolve configuration file conflicts manually",
+    "7. Update dependencies to latest compatible versions",
+    "8. Run comprehensive test suite validation",
+    "9. Generate migration documentation",
+    "10. Archive source repositories with redirect documentation"
+  ],
+  "manual_review_required": []
+}

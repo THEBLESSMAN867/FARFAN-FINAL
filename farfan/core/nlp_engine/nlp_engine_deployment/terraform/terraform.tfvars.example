@@ -1,0 +1,21 @@
+# Example Terraform variables file
+# Copy this to terraform.tfvars and update with your values
+
+project_id   = "your-gcp-project-id"
+project_name = "nlp-policy-analysis"
+region       = "us-central1"
+zone         = "us-central1-a"
+env          = "prod"
+
+# GKE Configuration
+gke_node_count = 3
+
+# Cloud Run Configuration
+cloud_run_cpu_limit    = "2"
+cloud_run_memory_limit = "4Gi"
+
+# Database Configuration
+database_tier = "db-n1-standard-2"
+
+# BigQuery Configuration
+bigquery_location = "US"

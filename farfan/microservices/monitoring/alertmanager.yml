@@ -1,0 +1,171 @@
+global:
+  # SMTP configuration for email alerts
+  smtp_smarthost: 'localhost:587'
+  smtp_from: 'alerts@company.com'
+  smtp_require_tls: true
+
+  # Slack webhook URL (configure as needed)
+  slack_api_url: 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+
+# Templates for alert formatting
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
+
+# Routing configuration
+route:
+  group_by: ['alertname', 'severity', 'service']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  receiver: 'default-receiver'
+  
+  routes:
+    # Critical alerts - immediate notification
+    - match:
+        severity: critical
+      receiver: 'critical-alerts'
+      group_wait: 10s
+      repeat_interval: 30m
+    
+    # SLO violation alerts
+    - match_re:
+        alertname: '(SLOViolated|ErrorBudgetExhausted|CriticalErrorRate|CriticalAvailability|CriticalLatency)'
+      receiver: 'slo-alerts'
+      group_wait: 15s
+      repeat_interval: 1h
+    
+    # Business metric alerts
+    - match:
+        type: business
+      receiver: 'business-alerts'
+      group_wait: 2m
+      repeat_interval: 2h
+    
+    # System alerts
+    - match:
+        type: system
+      receiver: 'system-alerts'
+      group_wait: 1m
+      repeat_interval: 1h
+    
+    # Ray cluster alerts
+    - match:
+        type: ray
+      receiver: 'ray-alerts'
+      group_wait: 1m
+      repeat_interval: 30m
+
+# Alert receivers/destinations
+receivers:
+  - name: 'default-receiver'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-general'
+        title: 'Microservices Alert'
+        text: >
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Severity:* {{ .Labels.severity }}
+          *Service:* {{ .Labels.service }}
+          {{ end }}
+
+  - name: 'critical-alerts'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-critical'
+        title: '🚨 CRITICAL ALERT'
+        color: 'danger'
+        text: >
+          {{ range .Alerts }}
+          *CRITICAL:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Service:* {{ .Labels.service }}
+          *Runbook:* {{ .Annotations.runbook }}
+          {{ end }}
+    
+    email_configs:
+      - to: 'oncall-team@company.com'
+        subject: '🚨 CRITICAL: {{ .GroupLabels.alertname }} - {{ .GroupLabels.service }}'
+        html: |
+          <h2>Critical Alert Triggered</h2>
+          {{ range .Alerts }}
+          <p><strong>Alert:</strong> {{ .Annotations.summary }}</p>
+          <p><strong>Description:</strong> {{ .Annotations.description }}</p>
+          <p><strong>Service:</strong> {{ .Labels.service }}</p>
+          <p><strong>Severity:</strong> {{ .Labels.severity }}</p>
+          <p><strong>Time:</strong> {{ .StartsAt }}</p>
+          {{ if .Annotations.runbook }}<p><strong>Runbook:</strong> <a href="{{ .Annotations.runbook }}">{{ .Annotations.runbook }}</a></p>{{ end }}
+          <hr>
+          {{ end }}
+    
+    # PagerDuty integration (configure as needed)
+    # pagerduty_configs:
+    #   - routing_key: 'your-pagerduty-integration-key'
+    #     description: '{{ .GroupLabels.alertname }} - {{ .GroupLabels.service }}'
+
+  - name: 'slo-alerts'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-slo'
+        title: '📊 SLO Alert'
+        color: 'warning'
+        text: >
+          {{ range .Alerts }}
+          *SLO Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *SLO:* {{ .Labels.slo_name }}
+          *Service:* {{ .Labels.service }}
+          {{ end }}
+
+  - name: 'business-alerts'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-business'
+        title: '📈 Business Metric Alert'
+        text: >
+          {{ range .Alerts }}
+          *Business Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Service:* {{ .Labels.service }}
+          {{ end }}
+
+  - name: 'system-alerts'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-infrastructure'
+        title: '🖥️ System Alert'
+        text: >
+          {{ range .Alerts }}
+          *System Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Service:* {{ .Labels.service }}
+          {{ end }}
+
+  - name: 'ray-alerts'
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-ray'
+        title: '⚡ Ray Cluster Alert'
+        text: >
+          {{ range .Alerts }}
+          *Ray Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Cluster:* {{ .Labels.cluster_id }}
+          {{ end }}
+
+# Inhibition rules to reduce alert noise
+inhibit_rules:
+  # If a critical alert is firing, suppress warning alerts for the same service
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['service', 'alertname']
+  
+  # If SLO is violated, suppress individual metric alerts
+  - source_match_re:
+      alertname: 'SLOViolated'
+    target_match_re:
+      alertname: '(HighErrorRate|LowAvailability|HighLatency)'
+    equal: ['service']

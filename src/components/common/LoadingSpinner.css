@@ -1,0 +1,55 @@
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.spinner-icon {
+  animation: spin 1s linear infinite;
+  color: #3b82f6;
+}
+
+.spinner-small .spinner-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.spinner-medium .spinner-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.spinner-large .spinner-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.spinner-message {
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

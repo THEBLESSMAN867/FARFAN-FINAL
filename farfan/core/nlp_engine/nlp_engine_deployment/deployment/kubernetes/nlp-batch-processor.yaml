@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nlp-batch-processor
+  namespace: nlp-processing
+  labels:
+    app: nlp-batch-processor
+    tier: processing
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nlp-batch-processor
+  template:
+    metadata:
+      labels:
+        app: nlp-batch-processor
+        tier: processing
+    spec:
+      serviceAccountName: nlp-processing-ksa
+      containers:
+      - name: batch-processor
+        image: gcr.io/PROJECT_ID/nlp-policy-analysis-batch-processor:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PROJECT_ID
+          value: "PROJECT_ID"
+        - name: VERTEX_AI_REGION
+          value: "us-central1"
+        - name: PROCESSING_MODE
+          value: "batch"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1"
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: temp-storage
+          mountPath: /tmp/processing
+      volumes:
+      - name: temp-storage
+        emptyDir:
+          sizeLimit: 10Gi
+      nodeSelector:
+        tier: primary
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nlp-batch-processor-service
+  namespace: nlp-processing
+spec:
+  selector:
+    app: nlp-batch-processor
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nlp-batch-processor-hpa
+  namespace: nlp-processing
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: nlp-batch-processor
+  minReplicas: 1
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

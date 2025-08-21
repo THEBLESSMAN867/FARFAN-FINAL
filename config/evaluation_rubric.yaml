@@ -1,0 +1,573 @@
+# Marco de Evaluación del Plan de Desarrollo Territorial (PDT)
+# Preguntas, Rúbricas y Dimensiones - Versión Completa
+
+metadata:
+  version: "1.0.0"
+  fecha_actualizacion: "2024-08-14"
+  descripcion: "Rúbrica completa para evaluación conjuntiva de PDT"
+  sistema_objetivo: "ConjunctiveModel Integration"
+
+# Configuración de umbrales para ConjunctiveModel
+thresholds:
+  satisfied: 0.8      # Umbral para considerar requisito como SATISFIED
+  partial: 0.6        # Umbral para considerar requisito como PARTIAL
+  min_aggregate: 0.7  # Puntuación mínima agregada requerida
+  required_dimensions: ["global", "DE1_logica_intervencion", "DE4_cadena_valor"]
+
+dimensiones_evaluacion:
+  
+  DE1_logica_intervencion:
+    codigo: "03100"
+    nombre: "Lógica de Intervención y Coherencia Interna"
+    descripcion: "Evalúa si el PDT presenta una conexión lógica y coherente entre los problemas identificados en el diagnóstico, las causas y consecuencias planteadas, las actividades y productos propuestos, y los resultados esperados"
+    peso_dimension: 0.35
+    
+    escala_respuesta:
+      - "Sí"
+      - "Parcial" 
+      - "No"
+      - "NI (No identificado tras búsqueda exhaustiva)"
+    
+    preguntas:
+      Q1:
+        codigo: "DE1-Q1"
+        texto: "¿El PDT define productos medibles alineados con la prioridad?"
+        peso: 0.15
+        evidencia_si: "Producto descrito, valor meta, año de cumplimiento"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "gestion_producto"
+        
+      Q2:
+        codigo: "DE1-Q2"
+        texto: "¿Las metas de producto incluyen responsable institucional?"
+        peso: 0.15
+        evidencia_si: "Cargo o dependencia explícitamente nombrada"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "gestion_producto"
+        
+      Q3:
+        codigo: "DE1-Q3"
+        texto: "¿Formula resultados medibles con línea base y meta al 2027?"
+        peso: 0.20
+        evidencia_si: "Indicador de resultado con línea base y meta cuantitativa"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "resultado"
+        
+      Q4:
+        codigo: "DE1-Q4"
+        texto: "¿Resultados y productos están lógicamente vinculados según la cadena de valor?"
+        peso: 0.20
+        evidencia_si: "Texto o cuadro que muestre cómo los productos llevan a los resultados esperados"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "resultado"
+        
+      Q5:
+        codigo: "DE1-Q5"
+        texto: "¿El impacto esperado está definido y alineado al Decálogo?"
+        peso: 0.15
+        evidencia_si: "Indicador de bienestar proyectado con meta clara"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "bienestar"
+        
+      Q6:
+        codigo: "DE1-Q6"
+        texto: "¿Existe una explicación explícita de la lógica de intervención completa?"
+        peso: 0.15
+        evidencia_si: "Párrafo o diagrama que describa la racionalidad de la secuencia productos→resultados→impactos esperados"
+        evidencia_no: "Ausencia, ambigüedad o contradicción"
+        categoria: "bienestar"
+    
+    rubrica:
+      jerarquia: "60-30-10"
+      conversion_respuestas:
+        Si: 1.0
+        Parcial: 0.5
+        No: 0.0
+        NI: 0.0
+      
+      categorias:
+        bienestar:
+          preguntas: ["Q5", "Q6"]
+          peso: 0.60
+          descripcion: "Impacto y coherencia estratégica"
+          
+        resultado:
+          preguntas: ["Q3", "Q4"] 
+          peso: 0.30
+          descripcion: "Lógica causal y medición de resultados"
+          
+        gestion_producto:
+          preguntas: ["Q1", "Q2"]
+          peso: 0.10
+          descripcion: "Especificación operativa"
+      
+      matriz_causal:
+        criterios:
+          - "Coherencia entre diagnóstico y propuesta de intervención"
+          - "Articulación lógica entre los eslabones de la cadena de valor"
+          - "Consistencia temporal (alineación cronológica de metas)"
+        
+        niveles:
+          suficiente:
+            puntos: 1.0
+            descripcion: "Lógica causal clara y completa"
+          parcial:
+            puntos: 0.6
+            descripcion: "Lógica causal con algunas inconsistencias"
+          insuficiente:
+            puntos: 0.2
+            descripcion: "Lógica causal débil o incompleta"
+
+  DE2_inclusion_tematica:
+    codigo: "IT 03100"
+    nombre: "Inclusión Temática"
+    descripcion: "Mide el grado de integración efectiva de los derechos humanos en el diseño programático del PDT"
+    peso_dimension: 0.25
+    
+    escala_respuesta: ["Sí", "No"]
+    nota_evaluacion: "El evaluador marca 'Sí' sólo si existe evidencia inequívoca, acompañada de la cita textual correspondiente"
+    
+    subdimensiones:
+      
+      diagnostico_derechos:
+        codigo: "DE2.1"
+        nombre: "Diagnóstico con enfoque de derechos"
+        peso: 0.25
+        descripcion: "Evalúa si el diagnóstico del PDT reconoce de forma explícita las brechas y desigualdades desde una perspectiva de derechos humanos"
+        
+        criterios:
+          D1:
+            codigo: "DE2.1-D1"
+            texto: "Línea base 2023 con fuente citada"
+            peso: 0.20
+            evidencia: "Tabla o gráfico con valor de 2023 + referencia (DANE, SISBEN, etc.)"
+          D2:
+            codigo: "DE2.1-D2"
+            texto: "Serie histórica ≥ 5 años"
+            peso: 0.15
+            evidencia: "Muestra de al menos cinco puntos temporales (2018-2023)"
+          D3:
+            codigo: "DE2.1-D3"
+            texto: "Identificación de causas directas"
+            peso: 0.20
+            evidencia: "Texto analítico que explique por qué ocurre la brecha"
+          D4:
+            codigo: "DE2.1-D4"
+            texto: "Identificación de causas estructurales"
+            peso: 0.20
+            evidencia: "Mención explícita de determinantes (pobreza, conflicto, género, etc.)"
+          D5:
+            codigo: "DE2.1-D5"
+            texto: "Brechas territoriales detalladas"
+            peso: 0.15
+            evidencia: "Comparación intra-municipal (urbano/rural, comunas, corregimientos)"
+          D6:
+            codigo: "DE2.1-D6"
+            texto: "Grupos poblacionales afectados identificados"
+            peso: 0.10
+            evidencia: "Cuadro o lista que mencione niñez, mujeres, pueblos indígenas, etc."
+      
+      alineacion_estrategica:
+        codigo: "DE2.2"
+        nombre: "Alineación Estratégica con Marcos de Largo Plazo y Ambición"
+        peso: 0.30
+        descripcion: "Evalúa si el PDT articula sus objetivos con las grandes transformaciones del PND, los ODS, y las determinantes de ordenamiento territorial"
+        
+        criterios:
+          O1:
+            codigo: "DE2.2-O1"
+            texto: "Objetivo específico alineado con transformaciones del PND"
+            peso: 0.20
+            evidencia: "Referencia explícita a catalizadores o transformaciones del PND"
+          O2:
+            codigo: "DE2.2-O2"
+            texto: "Indicador de resultado con línea base y meta transformadora"
+            peso: 0.20
+            evidencia: "Valor inicial + meta cuantificada a 2027 que busque cambio sistémico"
+          O3:
+            codigo: "DE2.2-O3"
+            texto: "Meta que aborde problemas estructurales del territorio"
+            peso: 0.15
+            evidencia: "Indicador que enfrente causas profundas identificadas en diagnóstico"
+          O4:
+            codigo: "DE2.2-O4"
+            texto: "Relación explícita con múltiples ODS"
+            peso: 0.15
+            evidencia: "Al menos 3 ODS citados y justificados en la ficha del proyecto"
+          O5:
+            codigo: "DE2.2-O5"
+            texto: "Acción o programa con visión de largo plazo"
+            peso: 0.15
+            evidencia: "Programa que trascienda el período de gobierno con sostenibilidad"
+          O6:
+            codigo: "DE2.2-O6"
+            texto: "Articulación con determinantes ambientales del ordenamiento"
+            peso: 0.15
+            evidencia: "Mención de protección del suelo rural, estructura ecológica, etc."
+      
+      territorializacion_ppi:
+        codigo: "DE2.3"
+        nombre: "Territorialización y PPI"
+        peso: 0.25
+        descripcion: "Evalúa si el programa está presupuestado, georreferenciado y codificado dentro de los sistemas nacionales"
+        
+        criterios:
+          T1:
+            codigo: "DE2.3-T1"
+            texto: "Proyecto codificado en BPIN o código interno"
+            peso: 0.25
+            evidencia: "Número BPIN o código visible en el anexo del PDT"
+          T2:
+            codigo: "DE2.3-T2"
+            texto: "Monto plurianual 2024-2027 desagregado"
+            peso: 0.25
+            evidencia: "Valores anuales o acumulado 2024-2027 especificado"
+          T3:
+            codigo: "DE2.3-T3"
+            texto: "Fuente de financiación identificada"
+            peso: 0.20
+            evidencia: "SG-P, Regalías, Propios, Convenios, etc."
+          T4:
+            codigo: "DE2.3-T4"
+            texto: "Asignación ≥ 1% del total presupuestal"
+            peso: 0.15
+            evidencia: "Cálculo explícito dentro del Plan Plurianual de Inversiones (PPI)"
+          T5:
+            codigo: "DE2.3-T5"
+            texto: "Distribución geográfica o sectorial clara"
+            peso: 0.15
+            evidencia: "Tabla que desagrega por comuna, corregimiento o sector"
+      
+      seguimiento_articulacion:
+        codigo: "DE2.4"
+        nombre: "Seguimiento y articulación"
+        peso: 0.20
+        descripcion: "Determina si hay mecanismos claros para monitoreo y articulación multinivel"
+        
+        criterios:
+          S1:
+            codigo: "DE2.4-S1"
+            texto: "Indicadores de producto y resultado en SUIFP-T"
+            peso: 0.30
+            evidencia: "Listado con códigos específicos"
+          S2:
+            codigo: "DE2.4-S2"
+            texto: "Periodicidad de reporte especificada"
+            peso: 0.25
+            evidencia: "Frecuencia de reporte: mensual, trimestral, anual"
+          S3:
+            codigo: "DE2.4-S3"
+            texto: "Dependencia responsable de seguimiento"
+            peso: 0.25
+            evidencia: "Secretaría, oficina u organismo designado explícitamente"
+          S4:
+            codigo: "DE2.4-S4"
+            texto: "Coordinación con nivel nacional o departamental"
+            peso: 0.20
+            evidencia: "Convenio, protocolo o comité de articulación"
+    
+    rubrica:
+      conversion_respuestas:
+        Si: 1.0
+        No: 0.0
+      
+      calculo_subdimension:
+        metodo: "suma_ponderada"
+        formula: "Σ(criterio_i * peso_i) / Σ(peso_i)"
+      
+      calculo_dimension:
+        metodo: "suma_ponderada_subdimensiones"
+        formula: "Σ(subdimension_j * peso_j)"
+
+  DE3_planificacion_presupuestal:
+    codigo: "03100"
+    nombre: "Planificación y Adecuación Presupuestal"
+    descripcion: "Verifica si el PDT contiene un PPI detallado, fuentes de financiación y distribución presupuestal coherente"
+    peso_dimension: 0.20
+    
+    escala_respuesta: ["Sí", "Parcial", "No", "NI"]
+    
+    preguntas:
+      G1:
+        codigo: "DE3-G1"
+        texto: "¿Existe identificación de fuentes de financiación diversificadas?"
+        peso: 0.15
+        categoria: "gestion_recursos"
+        evidencia: "Listado de fuentes: recursos propios, SGR, PGN, banca, cooperación, Obras por Impuestos"
+      G2:
+        codigo: "DE3-G2"
+        texto: "¿Se presenta distribución presupuestal anualizada?"
+        peso: 0.15
+        categoria: "gestion_recursos"
+        evidencia: "Tabla con montos por año 2024-2027"
+      A1:
+        codigo: "DE3-A1"
+        texto: "¿Los montos son coherentes con la ambición de las metas?"
+        peso: 0.20
+        categoria: "adecuacion_presupuestal"
+        evidencia: "Análisis de suficiencia presupuestal o justificación de montos"
+      A2:
+        codigo: "DE3-A2"
+        texto: "¿Hay estrategia de gestión de recursos adicionales?"
+        peso: 0.15
+        categoria: "adecuacion_presupuestal"
+        evidencia: "Plan de consecución de recursos o alianzas documentado"
+      R1:
+        codigo: "DE3-R1"
+        texto: "¿Los recursos están trazados en el PPI con códigos?"
+        peso: 0.15
+        categoria: "rastreabilidad"
+        evidencia: "Monto específico + código BPIN o identificador presupuestal"
+      R2:
+        codigo: "DE3-R2"
+        texto: "¿Se identifica necesidad de fortalecer capacidades?"
+        peso: 0.10
+        categoria: "rastreabilidad"
+        evidencia: "Mención de requerimientos de personal técnico o institucional"
+      S1:
+        codigo: "DE3-S1"
+        texto: "¿El presupuesto está alineado con el plan indicativo?"
+        peso: 0.05
+        categoria: "sostenibilidad"
+        evidencia: "Correspondencia entre PPI y metas del plan indicativo"
+      S2:
+        codigo: "DE3-S2"
+        texto: "¿Existe plan de contingencia presupuestal?"
+        peso: 0.05
+        categoria: "sostenibilidad"
+        evidencia: "Escenarios alternativos o fuentes de respaldo identificadas"
+    
+    rubrica:
+      conversion_respuestas:
+        Si: 1.0
+        Parcial: 0.5
+        No: 0.0
+        NI: 0.0
+      
+      categorias:
+        gestion_recursos:
+          preguntas: ["G1", "G2"]
+          peso: 0.30
+          descripcion: "Identificación y diversificación de fuentes"
+        
+        adecuacion_presupuestal:
+          preguntas: ["A1", "A2"]
+          peso: 0.35
+          descripcion: "Coherencia y suficiencia de recursos"
+        
+        rastreabilidad:
+          preguntas: ["R1", "R2"]
+          peso: 0.25
+          descripcion: "Codificación y seguimiento presupuestal"
+        
+        sostenibilidad:
+          preguntas: ["S1", "S2"]
+          peso: 0.10
+          descripcion: "Alineación y contingencia"
+      
+      puntuacion:
+        escala: [0, 100]
+        metodo: "suma_ponderada_categorias"
+
+  DE4_cadena_valor:
+    codigo: "03100"
+    nombre: "Cadena de valor"
+    descripcion: "Evalúa la completitud lógica del ciclo de intervención, desde el diagnóstico hasta la proyección de impacto"
+    peso_dimension: 0.20
+    
+    escala_respuesta: ["Sí", "No"]
+    nota: "No se utiliza la categoría 'Parcial' debido a la naturaleza acumulativa de los elementos"
+    
+    eslabones:
+      E1:
+        codigo: "DE4-E1"
+        texto: "Diagnóstico con línea base y brechas claras"
+        peso: 0.15
+        descripcion: "Identificación cuantitativa de la situación inicial"
+      E2:
+        codigo: "DE4-E2"
+        texto: "Causalidad explícita entre productos, resultados e impacto"
+        peso: 0.15
+        descripcion: "Lógica de intervención articulada"
+      E3:
+        codigo: "DE4-E3"
+        texto: "Metas formuladas con claridad y ambición transformadora"
+        peso: 0.15
+        descripcion: "Objetivos medibles y desafiantes"
+      E4:
+        codigo: "DE4-E4"
+        texto: "Programas o acciones detalladas con responsable y presupuesto"
+        peso: 0.15
+        descripcion: "Operacionalización específica"
+      E5:
+        codigo: "DE4-E5"
+        texto: "Territorialización de las intervenciones (geográfica o sectorial)"
+        peso: 0.10
+        descripcion: "Localización específica de acciones"
+      E6:
+        codigo: "DE4-E6"
+        texto: "Vinculación institucional (articulación con sectores o niveles)"
+        peso: 0.10
+        descripcion: "Coordinación inter-institucional"
+      E7:
+        codigo: "DE4-E7"
+        texto: "Seguimiento con indicadores y calendario definido"
+        peso: 0.10
+        descripcion: "Monitoreo estructurado"
+      E8:
+        codigo: "DE4-E8"
+        texto: "Proyección de impacto o beneficio con alineación al Decálogo"
+        peso: 0.10
+        descripcion: "Vinculación con objetivos de bienestar"
+    
+    rubrica:
+      conversion_respuestas:
+        Si: 1.0
+        No: 0.0
+      
+      criterios:
+        - "Número de eslabones verificados positivamente (0 a 8)"
+        - "Nivel de suficiencia causal (heredado de Matriz Causal DE-1)"
+      
+      niveles:
+        alto:
+          condicion: "8/8 eslabones verificados y suficiencia causal = 'Suficiente'"
+          puntaje: 90
+          descripcion: "Cadena de valor completa y coherente"
+        medio:
+          condicion: "6-7 eslabones o suficiencia causal = 'Parcial'"
+          puntaje: 65
+          descripcion: "Cadena de valor mayormente completa"
+        bajo:
+          condicion: "≤ 5 eslabones o suficiencia causal = 'Insuficiente'"
+          puntaje: 35
+          descripcion: "Cadena de valor incompleta"
+      
+      calculo:
+        metodo: "eslabones_mas_suficiencia_causal"
+        formula: "f(num_eslabones, suficiencia_causal) -> nivel -> puntaje"
+
+# Puntos del Decálogo (definidos para referencia en otras evaluaciones)
+puntos_decalogo:
+  punto_1:
+    codigo: "PD-01"
+    nombre: "Ordenamiento del territorio alrededor del agua"
+    descripcion: "Gestión integral del recurso hídrico como eje ordenador"
+    
+  punto_2:
+    codigo: "PD-02"
+    nombre: "Seguridad humana y justicia social"
+    descripcion: "Construcción de paz y garantía de derechos fundamentales"
+    
+  punto_3:
+    codigo: "PD-03"
+    nombre: "Derecho a la alimentación"
+    descripcion: "Seguridad alimentaria y sistemas agroalimentarios sostenibles"
+    
+  punto_4:
+    codigo: "PD-04"
+    nombre: "Educación de calidad desde la primera infancia"
+    descripción: "Sistema educativo integral y de calidad"
+    
+  punto_5:
+    codigo: "PD-05"
+    nombre: "Salud preventiva y cuidado"
+    descripcion: "Sistema de salud preventivo y cuidado integral"
+    
+  punto_6:
+    codigo: "PD-06"
+    nombre: "Vivienda digna y hábitat"
+    descripcion: "Acceso a vivienda adecuada y entornos habitables"
+    
+  punto_7:
+    codigo: "PD-07"
+    nombre: "Trabajo decente y economía de cuidado"
+    descripcion: "Empleo digno y reconocimiento de la economía del cuidado"
+    
+  punto_8:
+    codigo: "PD-08"
+    nombre: "Transformación productiva, internacionalización y acción climática"
+    descripcion: "Desarrollo económico sostenible y competitivo"
+    
+  punto_9:
+    codigo: "PD-09"
+    nombre: "Conectividad para la transformación digital e innovación social"
+    descripcion: "Infraestructura digital y apropiación tecnológica"
+    
+  punto_10:
+    codigo: "PD-10"
+    nombre: "Cultura para la vida, el reencuentro, la reconciliación y la paz"
+    descripcion: "Cultura como fundamento de la cohesión social"
+
+# Ponderación Final y Configuración
+ponderacion_final:
+  DE1_logica_intervencion: 0.35
+  DE2_inclusion_tematica: 0.25
+  DE3_planificacion_presupuestal: 0.20
+  DE4_cadena_valor: 0.20
+
+calculo_global:
+  metodo: "suma_ponderada_dimensiones"
+  formula: "Σ(dimension_i * peso_i)"
+  escala_salida: [0, 100]
+  
+  conversiones:
+    # Para compatibilidad con diferentes sistemas
+    escala_0_1: true
+    escala_0_10: true
+    escala_0_100: true
+
+validacion:
+  suma_pesos_dimensiones: 1.00
+  tolerancia: 0.01
+  rango_puntaje: [0, 100]
+  
+  verificaciones:
+    - "Suma de pesos de dimensiones = 1.0 ± tolerancia"
+    - "Suma de pesos de categorías por dimensión = 1.0 ± tolerancia" 
+    - "Suma de pesos de preguntas por categoría = 1.0 ± tolerancia"
+    - "Todos los códigos únicos dentro de su contexto"
+    - "Todas las preguntas tienen evidencia asociada"
+
+# Configuración para ConjunctiveModel
+conjunctive_evaluation:
+  enable: true
+  
+  # Requisitos que deben cumplirse para SATISFIED
+  requisitos_obligatorios:
+    - dimension: "DE1_logica_intervencion"
+      umbral_minimo: 0.8
+      descripcion: "Lógica de intervención debe ser sólida"
+      
+    - dimension: "DE4_cadena_valor" 
+      umbral_minimo: 0.75
+      descripcion: "Cadena de valor debe estar mayormente completa"
+      
+    - categoria: "DE2.2_alineacion_estrategica"
+      umbral_minimo: 0.7
+      descripcion: "Alineación estratégica es fundamental"
+      
+    - pregunta: "DE3-A1"
+      umbral_minimo: 0.8
+      descripcion: "Coherencia presupuestal es crítica"
+  
+  # Configuración de mensajes para requisitos no cumplidos
+  mensajes_requisitos:
+    DE1_logica_intervencion: "La lógica de intervención presenta inconsistencias que comprometen la coherencia del PDT"
+    DE4_cadena_valor: "La cadena de valor está incompleta, lo que afecta la viabilidad de implementación"
+    DE2.2_alineacion_estrategica: "La alineación estratégica con marcos de largo plazo requiere fortalecimiento"
+    "DE3-A1": "La coherencia entre montos presupuestales y ambición de metas necesita revisión"
+
+# Metadatos de versionado y control
+control_version:
+  version_esquema: "1.0.0"
+  compatibilidad_minima: "1.0.0"
+  fecha_validacion: "2024-08-14"
+  responsable_tecnico: "ConjunctiveModel Integration Team"
+  
+  cambios_version:
+    "1.0.0":
+      - "Estructura inicial completa"
+      - "Integración con ConjunctiveModel" 
+      - "Configuración de umbrales conjuntivos"
+      - "Validación de pesos y conversiones"

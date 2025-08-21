@@ -1,0 +1,103 @@
+.progress-indicator {
+  margin-bottom: 2rem;
+}
+
+.progress-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-percentage {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.sections-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.section-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.section-status.pending {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.section-status.completed {
+  background-color: #f0f9ff;
+  border: 1px solid #7dd3fc;
+}
+
+.section-status.current {
+  background-color: #fef3c7;
+  border: 1px solid #fbbf24;
+  box-shadow: 0 0 0 2px #fbbf24;
+}
+
+.section-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.section-status.pending .section-indicator {
+  background-color: #e2e8f0;
+  color: #64748b;
+}
+
+.section-status.completed .section-indicator {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.section-status.current .section-indicator {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.section-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.check-icon {
+  color: inherit;
+}
+
+.section-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.2;
+}

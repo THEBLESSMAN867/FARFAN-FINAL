@@ -1,0 +1,68 @@
+groups:
+  - name: choreography.rules
+    rules:
+      # Event processing rates
+      - record: choreography:event_processing_rate_5m
+        expr: rate(choreography_events_processed_total[5m])
+      
+      - record: choreography:event_error_rate_5m  
+        expr: rate(choreography_events_processed_total{status="error"}[5m])
+      
+      # Queue depth alerts
+      - alert: HighQueueDepth
+        expr: choreography_queue_depth > 8000
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High queue depth detected"
+          description: "Queue {{ $labels.queue_name }} has depth {{ $value }} which exceeds threshold"
+      
+      - alert: CriticalQueueDepth
+        expr: choreography_queue_depth > 9500
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical queue depth detected"
+          description: "Queue {{ $labels.queue_name }} has depth {{ $value }} approaching maximum capacity"
+      
+      # Circuit breaker alerts
+      - alert: CircuitBreakerOpen
+        expr: choreography_circuit_breaker_state == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Circuit breaker opened for service"
+          description: "Circuit breaker for service {{ $labels.service }} has opened due to failures"
+      
+      # Event processing latency
+      - alert: HighEventProcessingLatency
+        expr: choreography_event_processing_seconds{quantile="0.95"} > 30
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High event processing latency detected"
+          description: "95th percentile event processing time for {{ $labels.event_type }} is {{ $value }}s"
+      
+      # Error rate alerts
+      - alert: HighEventErrorRate
+        expr: choreography:event_error_rate_5m > 0.1
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High event processing error rate"
+          description: "Event error rate is {{ $value }} errors per second over 5 minutes"
+      
+      # Orphaned workflows
+      - alert: TooManyActiveWorkflows
+        expr: choreography_active_workflows > 1000
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of active workflows"
+          description: "{{ $value }} active workflows detected, possible orphaned workflows"

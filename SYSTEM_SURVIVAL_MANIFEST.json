@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "description": "Survival manifest for F.A.R.F.A.N core system",
+    "root": "/Users/recovered/PycharmProjects/PythonProject/F.A.R.F.A.N-1.O",
+    "version": 1
+  },
+  "components": {
+    "api": {
+      "description": "FastAPI app and its strong-typed schemas",
+      "preferred": "farfan_v2/main.py",
+      "files": [
+        {
+          "path": "main.py",
+          "exists": true,
+          "role": "shim",
+          "optional": false,
+          "mtime": 1755716893.3019586,
+          "sha256": "3ee124d32de7377319f8ad1ddb0ba8d85861d046b2bd0a25d7519b17f0fcff56",
+          "notes": "Exports app and processor for tests and prod"
+        },
+        {
+          "path": "farfan_v2/main.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755760660.2455263,
+          "sha256": "cc333300464a8427b78f0190f82232ddc83f5563772dbc19248f7f5f63e35635",
+          "notes": "Main FastAPI application and endpoints"
+        },
+        {
+          "path": "config_consolidated/settings.py",
+          "exists": true,
+          "role": "config",
+          "optional": false,
+          "mtime": 1755568001.653028,
+          "sha256": "9edcf4ac63d471efd4414812e89747fd33f502553fa38f176b3e6467961961dd",
+          "notes": "Centralized configuration"
+        },
+        {
+          "path": "compat.py",
+          "exists": true,
+          "role": "support",
+          "optional": true,
+          "mtime": 1755568001.6518514,
+          "sha256": "38019fd7c95ead67f1339674b292cbf4ce2e8e6b9ed03d2d5eab7c2a8d678bbf",
+          "notes": "Compat layer for pydantic and typing"
+        },
+        {
+          "path": "schemas/api_models.py",
+          "exists": true,
+          "role": "schemas",
+          "optional": true,
+          "mtime": 1755270183.5302465,
+          "sha256": "b67ed180eb1d750de95ae40873da4f72cfbe8315e34e045db0fb8d8960d27788",
+          "notes": "Strongly-typed API models (legacy path)"
+        },
+        {
+          "path": "farfan/schemas/api_models.py",
+          "exists": true,
+          "role": "schemas",
+          "optional": true,
+          "mtime": 1755493572.1289558,
+          "sha256": "b67ed180eb1d750de95ae40873da4f72cfbe8315e34e045db0fb8d8960d27788",
+          "notes": "Preferred schemas package if present"
+        }
+      ]
+    },
+    "governance_observability_security": {
+      "description": "Tracing, metrics, SLOs, and auth hooks",
+      "files": [
+        {
+          "path": "tracing/trace_manager.py",
+          "exists": true,
+          "role": "tracing",
+          "optional": true,
+          "mtime": 1755182179.1509926,
+          "sha256": "d94bf17e374358aca9e4282697bdcac4c629c4755b1790975dfc31a940cf06e5",
+          "notes": ""
+        },
+        {
+          "path": "tracing/decorators.py",
+          "exists": true,
+          "role": "tracing",
+          "optional": true,
+          "mtime": 1755182179.1507125,
+          "sha256": "2fbd1d1bc5f61baac9631374dfd708ae8b0719c6a2b7c6f12c44a6d077997d41",
+          "notes": ""
+        },
+        {
+          "path": "farfan/microservices/tracing/__init__.py",
+          "exists": true,
+          "role": "otel",
+          "optional": true,
+          "mtime": 1755717655.0145986,
+          "sha256": "a12211c0f22c3731126ae5e12418f645b3cd0e0fbfe766b5017e076e2c8c4ca9",
+          "notes": ""
+        },
+        {
+          "path": "farfan/core/auth/__init__.py",
+          "exists": true,
+          "role": "auth",
+          "optional": true,
+          "mtime": 1755493572.0851057,
+          "sha256": "29c35d376b4165eb6059155c632f5a4d2b704923e88b7edb933452a17031d6a4",
+          "notes": "Auth factories and models"
+        }
+      ]
+    },
+    "ingestion": {
+      "description": "PDT ingestion components (PDF/structure/metadata/packaging)",
+      "files": [
+        {
+          "path": "ingestion_engine/pdf_reader.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7048929,
+          "sha256": "01395a8502d982a793a92f34b396728d2acdb228befafbcaa05f645e4429317b",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/ocr.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7040622,
+          "sha256": "c0fea29f3de824454d5ea3301b6d8ff406e94da1ef63c884a7d980530ffc44e6",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/table_extractor.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7053423,
+          "sha256": "4f2037b781f0c0429a63267eb859ace9b15989a2e50543d77b3a554a7221390b",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/structure_parser.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7051208,
+          "sha256": "fae5e5d2dd44196320ae33a219d0fa20e14e7854805ef3b469572317cdc811d9",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/normalizer.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7034302,
+          "sha256": "7ab89e26719ae8fc394ed76556cc40d753eb71cca82c329fc07beb0351b7dde4",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/validator.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7056615,
+          "sha256": "7ec5c2e8e8f579d00e979a5e0e689172ec758fa9ea7ff965c0cb47431a75f47d",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/metadata.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7027724,
+          "sha256": "f0342d1f82a45cc178cabbdbac2f5b6566ec787136623b38193dbc8667911063",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/packager.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7044458,
+          "sha256": "bb9c7827121cae1a5ca06a57fe7c0df89f32f1461cd07d71f5aefbc31a9ab29e",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/gcp_io.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7021546,
+          "sha256": "175cae63247674c00fdb2164fe74132e38abc43a216254f38ba909407168d583",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/models.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755582035.6066658,
+          "sha256": "66ed46fb5e7b3e2d5ad1a35b1d9d669a0b2f9d10610dd8abafd7402c70df04bc",
+          "notes": ""
+        },
+        {
+          "path": "ingestion_engine/evaluation_driven_processor.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755553858.7001357,
+          "sha256": "69b8915601db16d7a05918e8f58b5a7baeb1ab174c766e52e7a9be1a2136d720",
+          "notes": "Evaluation-Driven Architecture core in ingestion"
+        }
+      ]
+    },
+    "persistence": {
+      "description": "Relational store, repository pattern, and vector index sync",
+      "files": [
+        {
+          "path": "document_store.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755181813.8370893,
+          "sha256": "20337306074768a1ddb981cd7699053652a0519045a9959fca8555ef193ee197",
+          "notes": "Repository pattern for document persistence"
+        },
+        {
+          "path": "schemas/database_schema.py",
+          "exists": true,
+          "role": "schema",
+          "optional": true,
+          "mtime": 1755181561.8301802,
+          "sha256": "30829a5a75ae6d9414c4d3b1a59bd03ef76d8282a605d57d1cf7b01e09885b15",
+          "notes": ""
+        },
+        {
+          "path": "schemas/relationships.py",
+          "exists": true,
+          "role": "schema",
+          "optional": true,
+          "mtime": 1755181561.830502,
+          "sha256": "fd381b5322353eb874d2f6bde551cfe98807b5efe0f8b22c91a04332cf757aed",
+          "notes": ""
+        },
+        {
+          "path": "schemas/vector_db_schema.py",
+          "exists": true,
+          "role": "schema",
+          "optional": true,
+          "mtime": 1755181561.8307505,
+          "sha256": "bea6c87efeef566ed69ffccbda3ddd81ac9495956e9bde9d3d78684b24748d83",
+          "notes": ""
+        },
+        {
+          "path": "retrieval_engine/sync.py",
+          "exists": true,
+          "role": "sync",
+          "optional": false,
+          "mtime": 1755184495.3616078,
+          "sha256": "e43adf5ad71a31468aba9646bf7fda7e86d7630f3bf35d2317b342138991def0",
+          "notes": "Keeps DB and vector index in sync"
+        }
+      ]
+    },
+    "nlp_pipeline": {
+      "description": "spaCy pipeline and embedding generation",
+      "files": [
+        {
+          "path": "nlp_engine/pipeline.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755183098.5891032,
+          "sha256": "0f27d13b93fddac2c5cd7e9c174f6ede54f0ddf3e6051d3cbbe945c9470ff287",
+          "notes": ""
+        },
+        {
+          "path": "nlp_engine/processors.py",
+          "exists": true,
+          "role": "processors",
+          "optional": true,
+          "mtime": 1755182699.0656495,
+          "sha256": "a0b0483f2e9504126463a7b04a1fa407c30da0e1c414fc33194b2ce85d3d2a23",
+          "notes": ""
+        },
+        {
+          "path": "nlp_engine/embedding_generator.py",
+          "exists": true,
+          "role": "embeddings",
+          "optional": true,
+          "mtime": 1755182417.7903986,
+          "sha256": "0c089dc61442ee1b5dbe474cd72064e7ec4dc0bb4b791db7a923b8a72d052410",
+          "notes": ""
+        },
+        {
+          "path": "processing/embedding_generator.py",
+          "exists": true,
+          "role": "embeddings_alt",
+          "optional": true,
+          "mtime": 1755565076.9657502,
+          "sha256": "7cfc0f5cc10f4565d723cccc69b449b633a959a0f11e13bde6eccd8dd39e4bba",
+          "notes": "Alternate embedding generator used by validators and examples"
+        }
+      ]
+    },
+    "retrieval_reranking": {
+      "description": "Hybrid search + semantic reranking",
+      "files": [
+        {
+          "path": "query_optimization/query_optimizer.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755179837.8871555,
+          "sha256": "d962d256369e8836430a2b5c3da95d43caceada09c5d4a3ca8b5ff3920fb5148",
+          "notes": ""
+        },
+        {
+          "path": "query_optimization/domain_vocabulary.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755179837.8869586,
+          "sha256": "bf45e1326461fb90916b043716a4479a69b12b908f4f5478f3d1c3466081e311",
+          "notes": ""
+        },
+        {
+          "path": "query_optimization/search_integration.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755179837.8875332,
+          "sha256": "de790c2c21b743dfc95b4d852f484187a0a121bed170d2ed7d8261509d397159",
+          "notes": ""
+        },
+        {
+          "path": "semantic_reranking/reranker.py",
+          "exists": true,
+          "role": "reranker",
+          "optional": false,
+          "mtime": 1755184495.3653717,
+          "sha256": "8774258a7f27a443f8fb07a08d027ccaf9cff5db8db6f28e35543e4264be7cac",
+          "notes": ""
+        }
+      ]
+    },
+    "aggregation": {
+      "description": "Aggregation engine to validate evidences in conjunction",
+      "files": [
+        {
+          "path": "nlp_engine/aggregation_engine.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755182417.7896082,
+          "sha256": "f9982a5dfa230368bee033d4f3b5ac0d97022af9a0b78cacb08c27abd9292c96",
+          "notes": ""
+        },
+        {
+          "path": "processing/conjunctive_model.py",
+          "exists": true,
+          "role": "core",
+          "optional": false,
+          "mtime": 1755493572.1418138,
+          "sha256": "ab18b9d93bac6c531fbbd7a0046abc05a323e65693624a2cab849e7f33e3adb1",
+          "notes": ""
+        },
+        {
+          "path": "nlp_engine/evaluation.py",
+          "exists": true,
+          "role": "metrics",
+          "optional": true,
+          "mtime": 1755180391.4652784,
+          "sha256": "e99e5aa8dba0d3f7761eb27d82956df2c4851fc84e4cb23278e46f7bcd60f35e",
+          "notes": ""
+        }
+      ]
+    },
+    "business_controllers": {
+      "description": "High-level domain controllers consuming aggregated evidence",
+      "files": [
+        {
+          "path": "src/pdt_scoring_controller.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755244304.364135,
+          "sha256": "09e5cfaeddbb7092d8160d685966d1802d1ef5db6f143ed50a053b8217c0453a",
+          "notes": ""
+        },
+        {
+          "path": "src/mapping/dnp_question_mapping.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755184020.979161,
+          "sha256": "d1c124c7e30dd9b342645538f0a68528d5cfc840eaab4e1c8aa8e35566e4ae4d",
+          "notes": ""
+        },
+        {
+          "path": "acupuntura_institucional.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755279728.1358638,
+          "sha256": "b1e8b9765b3e6c157fa396f3b7951da8196ac5bea9f731d2fda49fb79f0c7ce8",
+          "notes": ""
+        },
+        {
+          "path": "src/bidirectional_module_connector.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755223318.5269358,
+          "sha256": "4ac0d5caa84f18bde8453adab91c0c888e1fcd1e7ae7ec29d1b7ef4010220112",
+          "notes": ""
+        },
+        {
+          "path": "causal_detection/pipeline_integration.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755222262.972443,
+          "sha256": "b9f134aac062054ae169d569c88bc9e85a78814518295dfe819bd5b7ebe09403",
+          "notes": ""
+        }
+      ]
+    },
+    "dashboard": {
+      "description": "Interactive Dash app and its data processing/export",
+      "files": [
+        {
+          "path": "dashboard/app.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755641814.9580514,
+          "sha256": "44b5f2d2c792ab2c9ef2de85068f7626ac0f41110d742d6fe8f56d242b88f5fb",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/utils/data_processing.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755184495.3457148,
+          "sha256": "1344b2c523b075f617c577c0f512a16d098c3c4bcaa2822e94cbb52a801fafd2",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/utils/export.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755184495.3459988,
+          "sha256": "67be31deffefa660f0aff465f97cca8d9618f1bd2a4216e567fa82b2def36352",
+          "notes": ""
+        },
+        {
+          "path": "data/connection.py",
+          "exists": false,
+          "role": "primary",
+          "optional": true,
+          "mtime": null,
+          "sha256": "",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/components/evidence_viz.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755641789.402364,
+          "sha256": "20022f13606f8bf4640e9bfede43090e1712d92ab99ff316d9d3dabb47435f3a",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/components/score_display.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755224161.542349,
+          "sha256": "12e2444ba7d4c9380f5e4b393dfc219b359b650f06cb481da8f94cc785753d12",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/layouts/overview.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755224161.5427198,
+          "sha256": "62ce9a39bead37ab322c7f959491623616bc9d8c62329be42bf5482b9cc550f0",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/layouts/evidence_explorer.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755641802.4678817,
+          "sha256": "cff6815cafa683fe11f83d127e0dd717c3553ab3eefadc2c70371048a1120f0d",
+          "notes": ""
+        },
+        {
+          "path": "dashboard/components/filters.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755224161.5418518,
+          "sha256": "45136530298ce48dd6a4f6063d703a9294c264ec2fff75129e821964b5067b94",
+          "notes": ""
+        }
+      ]
+    },
+    "adaptive_feedback": {
+      "description": "Feedback loop and adaptive scoring/calibration",
+      "files": [
+        {
+          "path": "adaptive_feedback_integration.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755493572.0691893,
+          "sha256": "e1c70d8962175a51a78bc9fd2f8631d743af54e40b36ade3b69c38831d6fc63d",
+          "notes": ""
+        },
+        {
+          "path": "adaptive_feedback_system/__init__.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755421519.4803603,
+          "sha256": "58e497ee94e9686325d7052cafd09077a1649c3149ea2275018ca53ec47211ff",
+          "notes": ""
+        },
+        {
+          "path": "continuous_analytical_calibration.py",
+          "exists": false,
+          "role": "primary",
+          "optional": true,
+          "mtime": null,
+          "sha256": "",
+          "notes": ""
+        },
+        {
+          "path": "adaptive_scoring_system.py",
+          "exists": false,
+          "role": "primary",
+          "optional": true,
+          "mtime": null,
+          "sha256": "",
+          "notes": ""
+        },
+        {
+          "path": "models/predictive_features.py",
+          "exists": false,
+          "role": "primary",
+          "optional": true,
+          "mtime": null,
+          "sha256": "",
+          "notes": ""
+        }
+      ]
+    },
+    "orchestration": {
+      "description": "Event-driven orchestrator, workflows, and optional advanced loaders",
+      "preferred": "orchestration/*",
+      "files": [
+        {
+          "path": "orchestration/__init__.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755762055.9610512,
+          "sha256": "22c15a8285481f2a72902287d15401b367f910380c4b02fb3a0f902b2232c0a1",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/core_orchestrator.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755760903.580529,
+          "sha256": "429ff81714b5a2fb37821099c96e7a078901440ccb942d2f5f556c6598144daf",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/event_bus.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755420736.2145264,
+          "sha256": "7503d8cec289393a991fbe37315d0803158063a478e8cab80007bdb1d3918069",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/workflow_engine.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755420736.2151291,
+          "sha256": "b5e1ae46bed301b4be7943b818bd0d7bce5fd96b7a5774cf9b6585fd8f057e0e",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/workflow_definitions.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755420736.2150104,
+          "sha256": "c4ad596bfe16c4c303fe1edf55ff2e0cd2076ecc7193cc464383bb1007b2b473",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/step_handlers.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755567804.9070046,
+          "sha256": "d6666e80802b3f55c121e328feb8a5df59adf5cd6f99611fdf9c31ab1568e114",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/compensation_engine.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755567804.9057002,
+          "sha256": "9487ea3c71474505bdf2a01877697477cbbfd0706c852d344336e4fe0bda3726",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/models.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755567897.717201,
+          "sha256": "fe2dc2830d8353a24878b50b0ad0fe54d2c1d546e0da35ea5be4cdf3edd8dc12",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/advanced_loader.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755620041.1639583,
+          "sha256": "72398eeeb4ef7de76eb71b4290bb4261fa144ccbeb4163f4a4fa2b3dc3ae31c3",
+          "notes": ""
+        },
+        {
+          "path": "orchestration/path_verification.py",
+          "exists": true,
+          "role": "governance",
+          "optional": false,
+          "mtime": 1755760874.965088,
+          "sha256": "e2a37cbd05e12d56f05e411e729d6a1bd476b300e0d43ffbb421ecfd0882649a",
+          "notes": ""
+        },
+        {
+          "path": "farfan/microservices/orchestration/core_orchestrator.py",
+          "exists": true,
+          "role": "alternate",
+          "optional": false,
+          "mtime": 1755760913.583352,
+          "sha256": "dc82488ac6f14d087d2e8f40623a812a949f0471d86a8f34ff6de5391ce78194",
+          "notes": "Alternate orchestrator implementation"
+        },
+        {
+          "path": "farfan/microservices/orchestration/event_choreography.py",
+          "exists": true,
+          "role": "alternate",
+          "optional": true,
+          "mtime": 1755493572.1261067,
+          "sha256": "0c3ecf1ffc4ff5302d2d097feb91f610d049cc23af1f6b34f01b3816466e7c92",
+          "notes": ""
+        },
+        {
+          "path": "farfan/microservices/orchestration/models.py",
+          "exists": true,
+          "role": "alternate",
+          "optional": true,
+          "mtime": 1755493572.1263363,
+          "sha256": "a520fd1a2795478a2f062a7fed3aa853be87055c61377747392971260c2276ca",
+          "notes": ""
+        },
+        {
+          "path": "farfan/microservices/orchestration/event_bus.py",
+          "exists": true,
+          "role": "alternate",
+          "optional": true,
+          "mtime": 1755493572.125944,
+          "sha256": "7503d8cec289393a991fbe37315d0803158063a478e8cab80007bdb1d3918069",
+          "notes": ""
+        }
+      ]
+    },
+    "batch_processing": {
+      "description": "Next-generation batch processor for distributed execution and adaptive scheduling",
+      "files": [
+        {
+          "path": "batch_processor.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755762972.059307,
+          "sha256": "861d0f1fd2cbd1e45a7603a56a6f33b74f7aa925e65c6613db11565f486aff64",
+          "notes": "Ray-enabled batch engine with SmartScheduler and RLPolicyAgent"
+        }
+      ]
+    },
+    "governance_testing": {
+      "description": "Critical tests and validation scripts to ensure integrity post-prune",
+      "files": [
+        {
+          "path": "validate_installation.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755493572.286662,
+          "sha256": "fc70bb491f8244c8c6bec9795ea47ae1fb0f4ae6ef8befc66f4c9492952d8942",
+          "notes": ""
+        },
+        {
+          "path": "validate_system.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755493572.2868388,
+          "sha256": "3bf32f1bf0385838958d5afaee986560840777023087cbc8773d316818831770",
+          "notes": ""
+        },
+        {
+          "path": "tests/performance/test_api_endpoints.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755717059.265085,
+          "sha256": "6f0a6672981457d2fadd9069693de4c33a65489180266cc698e0a0cbcdcc30a8",
+          "notes": ""
+        },
+        {
+          "path": "test_document_store.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755270716.2377179,
+          "sha256": "12acd5e431574a921fff84b7bd3584bb1796886ff8ff101635385e6c3cfcee48",
+          "notes": ""
+        },
+        {
+          "path": "test_orchestration.py",
+          "exists": true,
+          "role": "primary",
+          "optional": false,
+          "mtime": 1755420736.2156272,
+          "sha256": "e4b06767afccbbb3b14a358e504eda39d6ac0e1ea1876cabd5617cd0ee47d5af",
+          "notes": ""
+        },
+        {
+          "path": "test_feedback_system_integration.py",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755229000.787896,
+          "sha256": "83498d613f5f58fdd46c6f99b688ec7018eca6d6a6c230ee6f9d9433ab52c057",
+          "notes": ""
+        },
+        {
+          "path": "pytest.ini",
+          "exists": true,
+          "role": "primary",
+          "optional": true,
+          "mtime": 1755389867.072898,
+          "sha256": "d7fcfe03bbbb331c5da9e6e7b685fa9663ebbf0b032c70d7cdcc5bd52e3f469f",
+          "notes": ""
+        }
+      ]
+    }
+  }
+}

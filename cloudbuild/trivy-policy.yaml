@@ -1,0 +1,95 @@
+# Trivy security scanning policy configuration
+
+# Vulnerability scanning configuration
+vulnerability:
+  # Severities to scan for
+  severities:
+    - CRITICAL
+    - HIGH
+    - MEDIUM
+  
+  # Exit code when vulnerabilities are found
+  exit_code: 1
+  
+  # Ignore unfixed vulnerabilities
+  ignore_unfixed: false
+  
+  # Timeout for vulnerability scan (in minutes)
+  timeout: 10
+
+# Secret scanning configuration
+secret:
+  # Enable secret scanning
+  enabled: true
+  
+  # Exit code when secrets are found
+  exit_code: 1
+  
+  # Custom secret patterns (regex)
+  custom_patterns:
+    - name: "Custom API Key"
+      pattern: "(?i)api[_-]?key[_-]?[=:]['\"]?[a-z0-9]{32,}['\"]?"
+    - name: "Custom Token"
+      pattern: "(?i)token[_-]?[=:]['\"]?[a-z0-9]{32,}['\"]?"
+
+# Configuration file scanning
+config:
+  # Enable configuration scanning
+  enabled: true
+  
+  # Exit code when misconfigurations are found
+  exit_code: 0  # Warning only, don't fail build
+  
+  # Policy bundles to use
+  policy_bundles:
+    - "docker-cis"
+    - "kubernetes-cis"
+
+# License scanning configuration
+license:
+  # Enable license scanning
+  enabled: false
+  
+  # Forbidden licenses
+  forbidden:
+    - "GPL-2.0"
+    - "GPL-3.0"
+    - "AGPL-3.0"
+
+# Output configuration
+output:
+  # Default format (table, json, sarif)
+  format: "json"
+  
+  # Enable quiet mode
+  quiet: false
+  
+  # Output file template
+  template: |
+    {
+      "scan_target": "{{ .Target }}",
+      "scan_time": "{{ .Timestamp }}",
+      "vulnerabilities": {{ .Vulnerabilities | len }},
+      "results": {{ .Results }}
+    }
+
+# Cache configuration
+cache:
+  # Enable vulnerability database cache
+  enabled: true
+  
+  # Cache TTL in hours
+  ttl: 24
+
+# Skip configuration
+skip:
+  # Skip scanning of these paths
+  files:
+    - "/var/lib/dpkg/**"
+    - "/usr/share/doc/**"
+    - "/usr/share/man/**"
+  
+  # Skip these CVEs
+  cves:
+    # Example: Skip false positives
+    # - "CVE-2021-44228"

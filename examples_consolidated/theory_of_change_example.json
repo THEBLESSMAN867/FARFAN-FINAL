@@ -1,0 +1,33 @@
+{
+  "title": "Education Program Theory of Change",
+  "description": "Theory of change for improving literacy rates through teacher training",
+  "steps": [
+    {
+      "id": "step_1",
+      "description": "Teacher training intervention",
+      "intervention": "comprehensive teacher training program",
+      "expected_outcome": "improved teaching quality",
+      "indicators": ["teacher assessment scores", "classroom observation ratings"],
+      "assumptions": ["teachers are motivated to improve", "training materials are culturally appropriate"],
+      "timeframe": "6 months"
+    },
+    {
+      "id": "step_2", 
+      "description": "Quality teaching leads to better student engagement",
+      "intervention": "improved teaching quality",
+      "expected_outcome": "increased student engagement",
+      "indicators": ["student attendance rates", "classroom participation scores"],
+      "assumptions": ["students respond positively to better teaching", "learning environment is conducive"],
+      "timeframe": "3 months"
+    },
+    {
+      "id": "step_3",
+      "description": "Student engagement improves learning outcomes",
+      "intervention": "increased student engagement", 
+      "expected_outcome": "improved literacy rates",
+      "indicators": ["standardized test scores", "reading comprehension assessments"],
+      "assumptions": ["assessment tools are appropriate", "external factors remain stable"],
+      "timeframe": "12 months"
+    }
+  ]
+}

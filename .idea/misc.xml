@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Black">
+    <option name="sdkName" value="Remote Python 3.10.12 (sftp://recovered@34.67.109.243:22/home/recovered/.virtualenvs/F.A.R.F.A.N-1.O/bin/python)" />
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="Remote Python 3.10.12 (sftp://recovered@34.67.109.243:22/home/recovered/.virtualenvs/F.A.R.F.A.N-1.O/bin/python)" project-jdk-type="Python SDK" />
+  <component name="PyCharmDSProjectLayout">
+    <option name="id" value="JupyterRightHiddenStructureLayout" />
+  </component>
+</project>
